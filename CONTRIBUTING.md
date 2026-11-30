@@ -174,7 +174,7 @@ Releases are built by [`.github/workflows/release.yml`](.github/workflows/releas
    - builds the console UI, the website, the tile and the ELF, and fails if `git describe` does not match the tag;
    - builds the ELF twice and fails if the two SHA-256 hashes differ;
    - packs `web/dist` into a reproducible `web.zip` (sorted entries, fixed timestamps, no extra attributes);
-   - writes `SHA256SUMS` and a signed build provenance attestation for `openpsapp.elf`, `openpsapp-tile.pkg`, `licenses.txt` and `web.zip`;
+   - writes `SHA256SUMS` and a signed build provenance attestation for `openpsapp.elf`, `licenses.txt` and `web.zip`. The tile package is not published on its own: it is embedded in the ELF, which installs it;
    - creates the GitHub release with that version's `CHANGELOG.md` section as its notes, and those files;
    - prints `WEB_SHA256` in the job summary.
 4. Deploy the website: the server downloads `web.zip` from the release and checks it against `WEB_SHA256`.

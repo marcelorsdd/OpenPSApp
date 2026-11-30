@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Releases no longer include `openpsapp-tile.pkg`. That package is only the Media-tab icon, and `openpsapp.elf` already carries it and installs it the first time it runs, so installing the package by itself never started OpenPSApp.
+
 ## [0.3.4] - 2026-11-30
 
 ### Added

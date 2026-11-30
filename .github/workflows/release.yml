@@ -74,14 +74,14 @@ jobs:
       - name: Package
         run: |
           mkdir -p release
-          cp payload/build/openpsapp.elf tile/dist/openpsapp-tile.pkg release/
+          cp payload/build/openpsapp.elf release/
           cp ui/dist/licenses.txt release/licenses.txt
           epoch="$(git log -1 --format=%ct)"
           find web/dist -type d -exec chmod 755 {} +
           find web/dist -type f -exec chmod 644 {} +
           find web/dist -exec touch -h -d "@$epoch" {} +
           (cd web/dist && find . -type f | LC_ALL=C sort | sed 's|^\./||' | TZ=UTC zip -X -D -q -@ "$GITHUB_WORKSPACE/release/web.zip")
-          (cd release && sha256sum openpsapp.elf openpsapp-tile.pkg licenses.txt web.zip > SHA256SUMS)
+          (cd release && sha256sum openpsapp.elf licenses.txt web.zip > SHA256SUMS)
           cat release/SHA256SUMS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -108,7 +108,6 @@ jobs:
         with:
           subject-path: |
             release/openpsapp.elf
-            release/openpsapp-tile.pkg
             release/licenses.txt
             release/web.zip
 
@@ -140,7 +139,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --notes-file notes.md \
-            release/openpsapp.elf release/openpsapp-tile.pkg release/licenses.txt release/web.zip release/SHA256SUMS
+            release/openpsapp.elf release/licenses.txt release/web.zip release/SHA256SUMS
       - name: Print WEB_SHA256 for the server deploy
         env:
           TAG: ${{ github.ref_name }}
