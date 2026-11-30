@@ -132,6 +132,20 @@ TEST(config_has_the_update_check_on_by_default_and_saves_it_alone) {
     CHECK_EQ(saved.server, std::string("https://api.example.test"));
     CHECK(SetUpdateCheck(path, true));
     CHECK(LoadOrCreateConfig(path, &warning).update_check);
+
+    CHECK(fs::WriteFileAtomic(path, "{\"port\":7790,\"future\":{\"x\":1}}"));
+    CHECK(SetUpdateCheck(path, false));
+    std::string kept;
+    CHECK(fs::ReadFile(path, &kept, 4096));
+    CHECK(kept.find("\"future\":{\"x\":1}") != std::string::npos);
+    CHECK(kept.find("\"updateCheck\":false") != std::string::npos);
+    CHECK_EQ(LoadOrCreateConfig(path, &warning).port, 7790);
+
+    CHECK(fs::WriteFileAtomic(path, "{\"port\":7790,"));
+    CHECK(!SetUpdateCheck(path, false));
+    std::string broken;
+    CHECK(fs::ReadFile(path, &broken, 4096));
+    CHECK_EQ(broken, std::string("{\"port\":7790,"));
     std::remove(path.c_str());
 }
 

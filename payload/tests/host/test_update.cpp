@@ -148,6 +148,9 @@ TEST(update_checker_sends_nothing_when_disabled) {
     checker.SetEnabled(true);
     CHECK(checker.Check());
     CHECK_EQ(server.seen.size(), size_t(1));
+    CHECK(Has(checker.StatusJson(), R"("available":true)"));
+    checker.SetEnabled(false);
+    CHECK(Has(checker.StatusJson(), R"("available":false)"));
 }
 
 TEST(update_routes_report_status_and_save_the_setting) {
