@@ -208,8 +208,9 @@ To remove OpenPSApp from the console itself, see [How do I uninstall it?](#how-d
 
 - **On the console:** OpenPSApp reads the console's playtime database, trophy files and game images. It writes only to `/data/openpsapp`. It never talks to Sony or PSN.
 - **On your network:** anyone on the same network can open `http://<console-ip>:7777`. There is no password, so they can see your profile name, games, playtime and trophies, and hide or show games. Linking and unlinking the website only work on the PS5 itself. Other devices can see whether the console is linked, the profile name, the last sync time and error, and how long a pairing code has left, but never the code.
-- **Nothing leaves the console** until you press **Link account**.
-- **When linked,** the console sends your profile name, console language, games, playtime, trophies and game and trophy images to the OpenPSApp server over HTTPS. Games you hid are sent too, marked as hidden, and so are the names of hidden trophies.
+- **Nothing leaves the console** until you press **Link account**, apart from the update check.
+- **Update check:** once a day the console asks the OpenPSApp server which version is the newest, and sends only the app version. Turn it off on the console's Account screen or with `updateCheck`.
+- **When linked,** the console sends your profile name, console language, games, playtime, trophies, game and trophy images and the OpenPSApp version to the OpenPSApp server over HTTPS. Games you hid are sent too, marked as hidden, and so are the names of hidden trophies.
 - **No end-to-end encryption.** HTTPS encrypts the data on the way to the server, but the server stores it in a form it can read. Whoever runs the server can technically read your synced data.
 - **Never sent:** console identifiers (serial, MAC address, console id) and PlayStation Network account ids.
 - **The console's token** is kept unencrypted in `/data/openpsapp/cloud.json`. Anything that can read the console's files can read it.
@@ -227,8 +228,9 @@ Settings live in `/data/openpsapp/config.json`, created on the first run. Edit i
 | `language` | `"auto"` | `"auto"` follows the console language. A tag such as `"pt-BR"` sets the language of notifications, trophy texts and the app's default language.   |
 | `debug`    | `false`  | Turns on diagnostic endpoints. They expose console files and console ids to your network, so leave it off unless you are debugging.               |
 | `server`   | `""`     | The HTTPS address of the OpenPSApp server. Empty uses the official one, `https://openpsapp.com`.                                                  |
+| `updateCheck` | `true` | Once a day, ask the server whether a new version is out, and show a notification and a banner when it is. The console's Account screen has the same switch. |
 
-Other files in the same folder: `openpsapp.log` (the log), `hidden.json` (hidden games), `cloud.json` (the website link) and `asset-hashes.json` (a cache of image hashes).
+Other files in the same folder: `openpsapp.log` (the log), `hidden.json` (hidden games), `cloud.json` (the website link), `asset-hashes.json` (a cache of image hashes) and `update.json` (the last new version you were told about).
 
 ## FAQ
 
@@ -261,6 +263,10 @@ No. The console app (GPL-3.0-or-later) and the website are open source. The serv
 ### Is my data end-to-end encrypted?
 
 No. See [Privacy](#privacy).
+
+### How do I update?
+
+OpenPSApp tells you when a new version is out: a notification on the PS5, a banner on the Profile screen with the release notes, and a note on the website if your console is linked. Download the new `openpsapp.elf` from the [latest release](https://github.com/marcelorsdd/OpenPSApp/releases/latest), or from `openpsapp.com/download`, and load it the same way as the first time. Your settings, hidden games and the website link stay.
 
 ### How do I uninstall it?
 

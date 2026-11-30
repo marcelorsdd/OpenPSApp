@@ -6,8 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- OpenPSApp tells you when a new version is out. The PS5 shows a notification once per version, the Profile shows a banner that opens the release notes, and the console's Account screen shows the app version. On the website, the account page shows which version your console runs and how to update. The console checks once a day and sends only its version; turn it off on the Account screen or with `"updateCheck": false`.
+
 ### Changed
 
+- The start notification names the version and the author, for example "OpenPSApp v0.3.5 by marcelorsdd · port 7777".
+- The console sends its version in the `User-Agent` header (`OpenPSApp/v0.3.5`), so the website can show it.
 - Releases no longer include `openpsapp-tile.pkg`. That package is only the Media-tab icon, and `openpsapp.elf` already carries it and installs it the first time it runs, so installing the package by itself never started OpenPSApp.
 
 ## [0.3.4] - 2026-11-30
