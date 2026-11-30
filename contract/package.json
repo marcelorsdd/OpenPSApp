@@ -10,6 +10,10 @@
       "types": "./api.ts",
       "default": "./api.ts"
     },
+    "./app": {
+      "types": "./app.ts",
+      "default": "./app.ts"
+    },
     "./pairing": {
       "types": "./pairing.ts",
       "default": "./pairing.ts"
@@ -21,6 +25,7 @@
   },
   "files": [
     "api.ts",
+    "app.ts",
     "pairing.ts",
     "sync.ts"
   ],

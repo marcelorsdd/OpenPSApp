@@ -11,6 +11,7 @@ This folder is under the [MIT License](LICENSE), unlike the rest of the reposito
 | File         | Import                         | What it describes                                                                                                              |
 | ------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | `api.ts`     | `@openpsapp/contract/api`      | The read API that both the payload and the server serve: health, profile, games, trophy sets, trophies, earned trophies          |
+| `app.ts`     | `@openpsapp/contract/app`      | The newest release the server knows of: version, date, links and release notes                                                 |
 | `pairing.ts` | `@openpsapp/contract/pairing`  | Linking a console: code request and answer, inspect and confirm from the website, token polling, and the device info the website lists |
 | `sync.ts`    | `@openpsapp/contract/sync`     | What the console uploads: the summary (manifest) and the server's answer, trophy sets and trophies                               |
 

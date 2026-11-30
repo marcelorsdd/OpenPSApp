@@ -37,4 +37,6 @@ export interface DeviceInfo {
   profileName: string;
   createdAt: string;
   lastSyncAt: string | null;
+  appVersion: string | null;
+  appVersionLegacy: boolean;
 }
