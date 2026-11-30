@@ -11,6 +11,7 @@
 #include "services/hidden.hpp"
 #include "services/messages.hpp"
 #include "services/tile.hpp"
+#include "services/update.hpp"
 #include "util/crash.hpp"
 #include "util/fs.hpp"
 #include "util/log.hpp"
@@ -61,9 +62,10 @@ int main() {
         return 1;
     }
     log::Info("listening on :%d, language %s", ctx.config.port, ctx.language.c_str());
-    platform::Notify(messages::Text(messages::Id::Started, ctx.language, ctx.config.port));
+    platform::Notify(messages::Started(ctx.language, ctx.version, ctx.config.port));
     tile::InstallIfNeeded(data_dir, ctx.config.port, ctx.language);
     cloud::Start(ctx);
+    update::Start(ctx);
 
     server.Serve();
     return 0;

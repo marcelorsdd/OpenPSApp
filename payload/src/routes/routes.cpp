@@ -9,6 +9,7 @@ void RegisterAll(http::Router &router, const Context &ctx) {
     RegisterIcons(router, ctx);
     RegisterDebug(router, ctx);
     RegisterCloud(router, ctx);
+    RegisterUpdate(router, ctx);
     RegisterWeb(router, ctx);
 }
 
