@@ -34,7 +34,7 @@ export function ReleaseNotesDialog({
           <a href={latest.releaseUrl} target="_blank" rel="noreferrer" className="font-medium max-md:text-center">
             {t('update.viewOnGitHub')}
           </a>
-          <div className="flex gap-2 max-md:flex-col">
+          <div className="flex gap-2 max-md:flex-col-reverse">
             <DialogClose render={<Button variant="outline" />}>{t('update.close')}</DialogClose>
             <Button render={<a href={latest.downloadUrl} />} nativeButton={false}>
               {t('update.download', { version: latest.version })}
