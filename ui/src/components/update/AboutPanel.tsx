@@ -24,11 +24,11 @@ export default function AboutPanel({ status, onToggle }: { status: UpdateStatus;
           <dd className="flex items-center">
             <span className="font-semibold">{shown.current}</span>
             {shown.available && shown.latest ? (
-              <span className="ml-3 px-3 py-1 rounded-lg bg-accent/15 text-accent text-sm font-semibold">
+              <span className="ml-3 px-3 py-1 rounded-lg whitespace-nowrap bg-accent/15 text-accent text-sm font-semibold">
                 {t('update.newVersion', { version: shown.latest.version })}
               </span>
-            ) : shown.latest ? (
-              <span className="ml-3 px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-sm font-semibold">
+            ) : shown.enabled && shown.latest ? (
+              <span className="ml-3 px-3 py-1 rounded-lg whitespace-nowrap bg-emerald-500/15 text-emerald-300 text-sm font-semibold">
                 {t('update.upToDate')}
               </span>
             ) : null}
