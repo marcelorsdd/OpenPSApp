@@ -20,6 +20,7 @@ std::string Serialize(const Config &cfg) {
         .String("language", cfg.language)
         .Bool("debug", cfg.debug)
         .String("server", cfg.server)
+        .Bool("updateCheck", cfg.update_check)
         .EndObject();
     return w.take() + "\n";
 }
@@ -53,8 +54,17 @@ Config LoadOrCreateConfig(const std::string &path, std::string *warning) {
     if (const cJSON *v = cJSON_GetObjectItemCaseSensitive(root, "server"); cJSON_IsString(v)) {
         cfg.server = v->valuestring;
     }
+    if (const cJSON *v = cJSON_GetObjectItemCaseSensitive(root, "updateCheck"); cJSON_IsBool(v)) {
+        cfg.update_check = cJSON_IsTrue(v);
+    }
     cJSON_Delete(root);
     return cfg;
+}
+
+bool SetUpdateCheck(const std::string &path, bool enabled) {
+    Config cfg = LoadOrCreateConfig(path, nullptr);
+    cfg.update_check = enabled;
+    return fs::WriteFileAtomic(path, Serialize(cfg));
 }
 
 std::string CloudServer(const Config &cfg) { return cfg.server.empty() ? kOfficialServer : cfg.server; }

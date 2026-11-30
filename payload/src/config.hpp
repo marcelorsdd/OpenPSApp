@@ -10,9 +10,12 @@ struct Config {
     std::string language = "auto";
     bool debug = false;
     std::string server;
+    bool update_check = true;
 };
 
 Config LoadOrCreateConfig(const std::string &path, std::string *warning);
+
+bool SetUpdateCheck(const std::string &path, bool enabled);
 
 std::string ResolveLanguage(const std::string &configured);
 

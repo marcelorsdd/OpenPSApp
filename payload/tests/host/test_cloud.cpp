@@ -17,6 +17,7 @@
 #include "test.hpp"
 #include "util/fs.hpp"
 #include "util/sha256.hpp"
+#include "version.hpp"
 
 using namespace openpsapp;
 using namespace openpsapp::cloud;
@@ -212,6 +213,7 @@ TEST(cloud_client_requests_a_pairing_code) {
     CHECK_EQ(server.seen[0].url, std::string("https://api.openpsapp.test/api/v1/devices/codes"));
     CHECK_EQ(server.seen[0].body, std::string(R"({"profileName":"tes\"ter"})"));
     CHECK_EQ(Header(server.seen[0], "Content-Type"), std::string("application/json"));
+    CHECK_EQ(Header(server.seen[0], "User-Agent"), std::string("OpenPSApp/") + OPENPSAPP_VERSION);
 
     server.handler = [](const net::HttpsRequest &) { return Reply(429, R"({"error":"rate_limited"})"); };
     CHECK(!client.RequestCode("tester", &err).has_value());
