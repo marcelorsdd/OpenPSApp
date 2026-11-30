@@ -62,9 +62,25 @@ Config LoadOrCreateConfig(const std::string &path, std::string *warning) {
 }
 
 bool SetUpdateCheck(const std::string &path, bool enabled) {
-    Config cfg = LoadOrCreateConfig(path, nullptr);
-    cfg.update_check = enabled;
-    return fs::WriteFileAtomic(path, Serialize(cfg));
+    std::string text;
+    if (!fs::ReadFile(path, &text, 64 * 1024)) {
+        Config cfg;
+        cfg.update_check = enabled;
+        return fs::WriteFileAtomic(path, Serialize(cfg));
+    }
+    cJSON *root = cJSON_ParseWithLength(text.data(), text.size());
+    if (!cJSON_IsObject(root)) {
+        cJSON_Delete(root);
+        return false;
+    }
+    cJSON_DeleteItemFromObjectCaseSensitive(root, "updateCheck");
+    cJSON_AddBoolToObject(root, "updateCheck", enabled);
+    char *printed = cJSON_PrintUnformatted(root);
+    cJSON_Delete(root);
+    if (!printed) return false;
+    std::string out = std::string(printed) + "\n";
+    cJSON_free(printed);
+    return fs::WriteFileAtomic(path, out);
 }
 
 std::string CloudServer(const Config &cfg) { return cfg.server.empty() ? kOfficialServer : cfg.server; }

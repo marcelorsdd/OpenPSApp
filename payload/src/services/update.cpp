@@ -138,7 +138,7 @@ std::string UpdateChecker::StatusJson() const {
         .String("current", current_)
         .String("host", DownloadHost(server_))
         .Bool("enabled", enabled_)
-        .Bool("available", latest_ && IsNewer(latest_->version, current_))
+        .Bool("available", enabled_ && latest_ && IsNewer(latest_->version, current_))
         .StringOrNull("checkedAt", checked_at_)
         .Key("latest");
     if (latest_) {
