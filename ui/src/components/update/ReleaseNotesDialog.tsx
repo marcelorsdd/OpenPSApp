@@ -33,7 +33,13 @@ export default function ReleaseNotesDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        onKeyDown={(e) => e.key === 'Escape' && onClose()}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') onClose();
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            dialog.current?.querySelector<HTMLButtonElement>('[data-close]')?.focus();
+          }
+        }}
         className="flex w-full max-w-4xl max-h-full flex-col rounded-3xl bg-surface border border-line"
       >
         <div className="p-8 pb-5 border-b border-line">
@@ -45,16 +51,18 @@ export default function ReleaseNotesDialog({
         <div className="flex-1 min-h-0 overflow-y-auto px-8 py-6">
           <ReleaseNotes notes={latest.notes} />
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 p-8 pt-5 border-t border-line">
-          <span className="text-muted">{t('update.howTo', { page: `${host}/download` })}</span>
-          <button
-            type="button"
-            data-close=""
-            onClick={onClose}
-            className="px-8 py-3 rounded-xl font-semibold bg-ink text-surface hover:opacity-90"
-          >
-            {t('update.close')}
-          </button>
+        <div className="p-8 pt-5 border-t border-line">
+          <div className="-m-2 flex flex-wrap items-center justify-between">
+            <span className="m-2 text-muted">{t('update.howTo', { page: `${host}/download` })}</span>
+            <button
+              type="button"
+              data-close=""
+              onClick={onClose}
+              className="m-2 px-8 py-3 rounded-xl font-semibold bg-ink text-surface hover:opacity-90"
+            >
+              {t('update.close')}
+            </button>
+          </div>
         </div>
       </div>
     </div>

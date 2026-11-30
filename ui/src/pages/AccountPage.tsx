@@ -74,9 +74,7 @@ export default function AccountPage() {
         {cloud.configured && !cloud.local && <p className="mt-6 text-muted">{t('account.consoleOnly')}</p>}
         {error && <p className="mt-6 text-danger">{error}</p>}
       </Panel>
-      {update.data && (
-        <AboutPanel status={update.data} onToggle={(enabled) => setUpdateCheck(enabled).then(update.reload, update.reload)} />
-      )}
+      {update.data && <AboutPanel status={update.data} onToggle={setUpdateCheck} />}
     </>
   );
 }
