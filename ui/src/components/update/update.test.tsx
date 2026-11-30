@@ -86,6 +86,9 @@ describe('AboutPanel', () => {
     expect(screen.getByText('marcelorsdd')).toBeTruthy();
     rerender(<AboutPanel status={status({ available: false })} onToggle={vi.fn()} />);
     expect(screen.getByText('Up to date')).toBeTruthy();
+    rerender(<AboutPanel status={status({ available: false, enabled: false })} onToggle={vi.fn()} />);
+    expect(screen.queryByText('Up to date')).toBeNull();
+    expect(screen.queryByText('v0.3.6 available')).toBeNull();
   });
 
   it('turns the update check off and on', async () => {
