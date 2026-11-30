@@ -6,9 +6,10 @@ import ErrorBox from '@/components/ui/ErrorBox';
 import Loading from '@/components/ui/Loading';
 import Panel from '@/components/ui/Panel';
 import QrCode from '@/components/ui/QrCode';
+import AboutPanel from '@/components/update/AboutPanel';
 import { useApi } from '@/hooks/useApi';
 import { useDateTime } from '@/hooks/useDate';
-import { ApiError, cloudAction, endpoints } from '@/services/api';
+import { ApiError, cloudAction, endpoints, setUpdateCheck } from '@/services/api';
 import type { CloudPairing, CloudStatus } from '@/types/cloud';
 import { errorMessageKey } from '@/utils/errors';
 
@@ -19,6 +20,7 @@ type Action = 'link' | 'unlink' | 'sync';
 export default function AccountPage() {
   const { t } = useTranslation();
   const status = useApi(endpoints.cloud);
+  const update = useApi(endpoints.update);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const cloud = status.data;
@@ -72,6 +74,9 @@ export default function AccountPage() {
         {cloud.configured && !cloud.local && <p className="mt-6 text-muted">{t('account.consoleOnly')}</p>}
         {error && <p className="mt-6 text-danger">{error}</p>}
       </Panel>
+      {update.data && (
+        <AboutPanel status={update.data} onToggle={(enabled) => setUpdateCheck(enabled).then(update.reload, update.reload)} />
+      )}
     </>
   );
 }

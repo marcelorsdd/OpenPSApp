@@ -129,5 +129,23 @@
     "playtime_unavailable": "The console could not read the playtime.",
     "path_not_allowed": "The console does not allow access to that file.",
     "appdb_copy_failed": "The console could not read its game database."
+  },
+  "update": {
+    "available": "New version available: {{version}}",
+    "youHave": "You have {{current}}. Download openpsapp.elf from {{page}} and load it with your loader, as the first time.",
+    "seeNotes": "See what's new",
+    "notesTitle": "What's new in {{version}}",
+    "notesMeta": "Released {{date}} · you have {{current}} · text from GitHub, in English",
+    "noNotes": "No notes for this version.",
+    "howTo": "To update: download from {{page}}",
+    "close": "Close",
+    "about": "About the app",
+    "version": "Version",
+    "upToDate": "Up to date",
+    "newVersion": "{{version}} available",
+    "madeBy": "Made by",
+    "aboutDownload": "Download openpsapp.elf from {{page}} and load it with your loader. Your data and the website link stay.",
+    "check": "Tell me when a new version is out",
+    "checkHint": "The PS5 asks {{host}} when the app opens and once a day. Only the app version is sent."
   }
 }
