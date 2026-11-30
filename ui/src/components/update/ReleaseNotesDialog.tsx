@@ -1,5 +1,5 @@
 import type { AppLatest } from '@openpsapp/contract/app';
-import { useEffect, useId, useRef } from 'react';
+import { type RefObject, useEffect, useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDate } from '@/hooks/useDate';
 import ReleaseNotes from './ReleaseNotes';
@@ -8,11 +8,13 @@ export default function ReleaseNotesDialog({
   latest,
   current,
   host,
+  opener,
   onClose,
 }: {
   latest: AppLatest;
   current: string;
   host: string;
+  opener: RefObject<HTMLElement | null>;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
@@ -21,10 +23,22 @@ export default function ReleaseNotesDialog({
   const dialog = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
-    dialog.current?.querySelector<HTMLButtonElement>('[data-close]')?.focus();
-    return () => opener?.focus();
-  }, []);
+    const close = () => dialog.current?.querySelector<HTMLButtonElement>('[data-close]');
+    const returnTo = opener.current;
+    close()?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        close()?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      returnTo?.focus();
+    };
+  }, [opener, onClose]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/80 p-4 sm:pt-16">
@@ -33,13 +47,6 @@ export default function ReleaseNotesDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') onClose();
-          if (e.key === 'Tab') {
-            e.preventDefault();
-            dialog.current?.querySelector<HTMLButtonElement>('[data-close]')?.focus();
-          }
-        }}
         className="flex w-full max-w-4xl max-h-full flex-col rounded-3xl bg-surface border border-line"
       >
         <div className="p-8 pb-5 border-b border-line">

@@ -58,7 +58,6 @@ describe('UpdateBanner', () => {
     expect(screen.getByText('New version available: v0.3.6')).toBeTruthy();
     expect(screen.getByText(/You have v0\.3\.5\. Download openpsapp\.elf from openpsapp\.com\/download/)).toBeTruthy();
     const open = screen.getByRole('button', { name: "See what's new" });
-    open.focus();
     act(() => {
       fireEvent.click(open);
     });
@@ -71,7 +70,7 @@ describe('UpdateBanner', () => {
     });
     expect(document.activeElement).toBe(close);
     act(() => {
-      fireEvent.keyDown(dialog, { key: 'Escape' });
+      fireEvent.keyDown(document.body, { key: 'Escape' });
     });
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(document.activeElement).toBe(open);
@@ -86,6 +85,8 @@ describe('AboutPanel', () => {
     expect(screen.getByText('marcelorsdd')).toBeTruthy();
     rerender(<AboutPanel status={status({ available: false })} onToggle={vi.fn()} />);
     expect(screen.getByText('Up to date')).toBeTruthy();
+    rerender(<AboutPanel status={status({ current: 'v0.3.5-2-gabc', available: false })} onToggle={vi.fn()} />);
+    expect(screen.queryByText('Up to date')).toBeNull();
     rerender(<AboutPanel status={status({ available: false, enabled: false })} onToggle={vi.fn()} />);
     expect(screen.queryByText('Up to date')).toBeNull();
     expect(screen.queryByText('v0.3.6 available')).toBeNull();
@@ -107,5 +108,17 @@ describe('AboutPanel', () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
     expect(onToggle).toHaveBeenLastCalledWith(true);
+  });
+
+  it('says when the setting could not be saved', async () => {
+    const onToggle = vi.fn(() => Promise.reject(new Error('HTTP 500')));
+    render(<AboutPanel status={status()} onToggle={onToggle} />);
+    const toggle = screen.getByRole('switch', { name: 'Tell me when a new version is out' });
+    await act(async () => {
+      fireEvent.click(toggle);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(screen.getByText('Could not save the setting. Try again.')).toBeTruthy();
+    expect(toggle.getAttribute('aria-checked')).toBe('true');
   });
 });
