@@ -57,7 +57,7 @@ If a sync fails, the console tries again a minute later. Each time, the console 
 
 ## The update check
 
-About 30 seconds after OpenPSApp starts, and then once a day, the console asks the server for the newest release (`GET /api/v1/app/latest`). It does this even when no profile is linked. The request sends nothing but the `User-Agent` above. The answer holds the version, its date, the links to that release on GitHub and its release notes.
+About 30 seconds after OpenPSApp starts, and then once a day, the console asks the server for the newest release (`GET /api/v1/app/latest`). It does this even when no profile is linked. The request sends nothing but the `User-Agent` above. The server adds 1 to that version's count for the day and keeps nothing else from the request, not even the IP address; this is how the project knows roughly how many consoles run each version. The answer holds the version, its date, the links to that release on GitHub and its release notes.
 
 When a newer version is out, the console shows one notification per version and a banner in the app. To turn the check off, use **Tell me when a new version is out** on the console's Account screen, or set `"updateCheck": false` in `config.json`. The console then makes no request until you link it.
 

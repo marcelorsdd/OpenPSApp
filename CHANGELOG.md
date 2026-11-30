@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The website suggests updating a linked console until it reports a version, since a console that has not synced since v0.3.5 runs v0.3.4 or older.
+- The server counts how many update checks each version gets per day, and keeps nothing else from those requests. The privacy policy, README and SYNC.md say so.
+
 ## [0.3.5] - 2026-11-30
 
 ### Added
