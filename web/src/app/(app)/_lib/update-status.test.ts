@@ -31,7 +31,8 @@ describe('updateStatus', () => {
     expect(updateStatus(device(null, true), latest)).toBe('legacy');
     expect(updateStatus(device('v0.3.5'), latest)).toBe('available');
     expect(updateStatus(device('v0.3.6'), latest)).toBe('current');
-    expect(updateStatus(device('v0.3.6-2-gabc'), latest)).toBe('current');
+    expect(updateStatus(device('v0.3.6-2-gabc'), latest)).toBe('none');
+    expect(updateStatus(device('garbage'), latest)).toBe('none');
   });
 });
 
