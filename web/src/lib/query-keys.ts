@@ -1,5 +1,6 @@
 export const queryKeys = {
   health: ['health'] as const,
+  appLatest: ['app-latest'] as const,
   library: ['library'] as const,
   profile: ['library', 'profile'] as const,
   games: ['library', 'games'] as const,

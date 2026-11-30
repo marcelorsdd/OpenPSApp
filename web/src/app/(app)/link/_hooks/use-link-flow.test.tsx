@@ -21,6 +21,8 @@ const device = (id: string, lastSyncAt: string | null): DeviceInfo => ({
   profileName: 'tester',
   createdAt: '2026-11-14T10:00:00Z',
   lastSyncAt,
+  appVersion: null,
+  appVersionLegacy: false,
 });
 
 interface Reply {

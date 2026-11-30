@@ -9,6 +9,7 @@ import { CommandSearch } from './_components/command-search';
 import { FocusedHeader, MobileHeader } from './_components/mobile-header';
 import { SiteHeader } from './_components/site-header';
 import { SyncBadge, SyncPill } from './_components/sync-badge';
+import { UpdateBanner } from './_components/update-banner';
 import { useCommandSearch } from './_hooks/use-command-search';
 import { useShell } from './_hooks/use-shell';
 import { NAV_ITEMS } from './_lib/navigation';
@@ -51,6 +52,7 @@ export default function AppLayout() {
           onSearch={() => search.setOpen(true)}
         />
       )}
+      {!shell.focused && <UpdateBanner />}
       <main className="flex-1">
         <Outlet />
       </main>
