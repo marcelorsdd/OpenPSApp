@@ -75,7 +75,8 @@ $(GEN)/version.hpp: FORCE
 	@printf '#pragma once\n#define OPENPSAPP_VERSION "%s"\n' '$(VERSION)' > $@.tmp
 	@cmp -s $@.tmp $@ && rm -f $@.tmp || mv $@.tmp $@
 
-$(BUILD)/ps5/src/main.o $(BUILD)/host/src/main.o: $(GEN)/version.hpp
+$(BUILD)/ps5/src/main.o $(BUILD)/host/src/main.o $(BUILD)/ps5/src/cloud/client.o $(BUILD)/host/src/cloud/client.o \
+    $(BUILD)/host/tests/host/test_cloud.o: $(GEN)/version.hpp
 
 ui:
 	npm --prefix .. ci

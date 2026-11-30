@@ -3,6 +3,7 @@
 
 #include "config.hpp"
 #include "platform/platform.hpp"
+#include "services/app_version.hpp"
 #include "test.hpp"
 #include "util/fs.hpp"
 #include "util/json.hpp"
@@ -107,4 +108,54 @@ TEST(config_reads_and_writes_the_cloud_server) {
     CHECK_EQ(LoadOrCreateConfig(path, &warning).server, std::string("https://api.example.test"));
     CHECK_EQ(CloudServer(LoadOrCreateConfig(path, &warning)), std::string("https://api.example.test"));
     std::remove(path.c_str());
+}
+
+TEST(config_has_the_update_check_on_by_default_and_saves_it_alone) {
+    std::string dir = platform::Root() + "/data";
+    CHECK(fs::EnsureDir(dir));
+    std::string path = dir + "/config-update-test.json";
+    std::remove(path.c_str());
+    std::string warning;
+    CHECK(LoadOrCreateConfig(path, &warning).update_check);
+    std::string text;
+    CHECK(fs::ReadFile(path, &text, 4096));
+    CHECK(text.find("\"updateCheck\":true") != std::string::npos);
+
+    CHECK(fs::WriteFileAtomic(
+        path, "{\"port\":7788,\"language\":\"es-ES\",\"debug\":true,\"server\":\"https://api.example.test\"}"));
+    CHECK(SetUpdateCheck(path, false));
+    Config saved = LoadOrCreateConfig(path, &warning);
+    CHECK(!saved.update_check);
+    CHECK_EQ(saved.port, 7788);
+    CHECK_EQ(saved.language, std::string("es-ES"));
+    CHECK(saved.debug);
+    CHECK_EQ(saved.server, std::string("https://api.example.test"));
+    CHECK(SetUpdateCheck(path, true));
+    CHECK(LoadOrCreateConfig(path, &warning).update_check);
+    std::remove(path.c_str());
+}
+
+TEST(app_versions_compare_like_the_website) {
+    auto v = ParseAppVersion("v0.3.4-2-gd171fd1");
+    CHECK(v.has_value());
+    if (v) {
+        CHECK_EQ(v->major, 0);
+        CHECK_EQ(v->minor, 3);
+        CHECK_EQ(v->patch, 4);
+        CHECK(v->dev);
+    }
+    CHECK(!ParseAppVersion("0.3.5").has_value());
+    CHECK(!ParseAppVersion("v0.3").has_value());
+    CHECK(!ParseAppVersion("legacy").has_value());
+    CHECK(!ParseAppVersion("v0.3.5 ").has_value());
+    CHECK(IsNewer("v0.3.6", "v0.3.5"));
+    CHECK(IsNewer("v0.4.0", "v0.3.9"));
+    CHECK(IsNewer("v0.10.0", "v0.9.9"));
+    CHECK(IsNewer("v1.0.0", "v0.99.99"));
+    CHECK(!IsNewer("v0.3.5", "v0.3.5"));
+    CHECK(!IsNewer("v0.3.4", "v0.3.5"));
+    CHECK(!IsNewer("v0.3.6", "v0.3.4-2-gabc"));
+    CHECK(!IsNewer("v0.4.0-1-gabc", "v0.3.5"));
+    CHECK(!IsNewer("x", "v0.3.5"));
+    CHECK(!IsNewer("v0.4.0", ""));
 }

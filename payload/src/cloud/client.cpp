@@ -2,6 +2,7 @@
 
 #include "cJSON.h"
 #include "util/json.hpp"
+#include "version.hpp"
 
 namespace openpsapp::cloud {
 namespace {
@@ -39,7 +40,7 @@ net::HttpsResponse CloudClient::Call(const char *method, const std::string &path
     req.url = server_ + path;
     req.body = std::move(body);
     req.timeout_ms = timeout_ms;
-    req.headers.push_back({"User-Agent", "OpenPSApp"});
+    req.headers.push_back({"User-Agent", std::string("OpenPSApp/") + OPENPSAPP_VERSION});
     if (content_type) req.headers.push_back({"Content-Type", content_type});
     if (!token.empty()) req.headers.push_back({"Authorization", "Bearer " + token});
     return transport_(req);
