@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-11-30
+
 ### Added
 
 - OpenPSApp tells you when a new version is out. The PS5 shows a notification once per version, the Profile shows a banner that opens the release notes, and the console's Account screen shows the app version. On the website, the account page shows which version your console runs and how to update. The console checks once a day and sends only its version; turn it off on the Account screen or with `"updateCheck": false`.
@@ -126,7 +128,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Diagnostic endpoints, off by default (`"debug": true`).
 - Builds take their version from the git tag.
 
-[Unreleased]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.4...HEAD
+[Unreleased]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.5...HEAD
+[0.3.5]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.1...v0.3.2
