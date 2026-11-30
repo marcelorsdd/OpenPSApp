@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { UpdateStatus } from '@/types/update';
 import ReleaseNotesDialog from './ReleaseNotesDialog';
@@ -6,6 +6,8 @@ import ReleaseNotesDialog from './ReleaseNotesDialog';
 export default function UpdateBanner({ status }: { status: UpdateStatus | null }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => setOpen(false), []);
   if (!status?.available || !status.latest) return null;
   const latest = status.latest;
   return (
@@ -27,6 +29,7 @@ export default function UpdateBanner({ status }: { status: UpdateStatus | null }
             <p className="mt-1 text-muted">{t('update.youHave', { current: status.current, page: `${status.host}/download` })}</p>
           </div>
           <button
+            ref={opener}
             type="button"
             onClick={() => setOpen(true)}
             className="m-2.5 px-6 py-3 rounded-xl font-semibold bg-ink text-surface hover:opacity-90"
@@ -35,7 +38,7 @@ export default function UpdateBanner({ status }: { status: UpdateStatus | null }
           </button>
         </div>
       </section>
-      {open && <ReleaseNotesDialog latest={latest} current={status.current} host={status.host} onClose={() => setOpen(false)} />}
+      {open && <ReleaseNotesDialog latest={latest} current={status.current} host={status.host} opener={opener} onClose={close} />}
     </>
   );
 }

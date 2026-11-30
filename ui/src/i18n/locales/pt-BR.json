@@ -146,6 +146,7 @@
     "madeBy": "Feito por",
     "aboutDownload": "Baixe o openpsapp.elf em {{page}} e carregue no seu loader. Seus dados e a conexão com o site continuam.",
     "check": "Avisar quando sair versão nova",
-    "checkHint": "O PS5 consulta {{host}} ao abrir o app e uma vez por dia. Só a versão do app é enviada."
+    "checkHint": "O PS5 consulta {{host}} logo depois de abrir o app e uma vez por dia. Só a versão do app é enviada.",
+    "saveFailed": "Não foi possível salvar. Tente de novo."
   }
 }

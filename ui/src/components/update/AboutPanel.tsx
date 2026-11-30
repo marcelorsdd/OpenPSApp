@@ -1,3 +1,4 @@
+import { parseAppVersion } from '@openpsapp/core';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Panel from '@/components/ui/Panel';
@@ -6,13 +7,17 @@ import type { UpdateStatus } from '@/types/update';
 export default function AboutPanel({ status, onToggle }: { status: UpdateStatus; onToggle: (enabled: boolean) => Promise<UpdateStatus> }) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState<{ from: UpdateStatus; value: UpdateStatus } | null>(null);
   const shown = saved && saved.from === status ? saved.value : status;
+  const release = parseAppVersion(shown.current);
+  const comparable = release !== null && !release.dev;
   const toggle = () => {
     setBusy(true);
+    setFailed(false);
     onToggle(!shown.enabled)
       .then((value) => setSaved({ from: status, value }))
-      .catch(() => undefined)
+      .catch(() => setFailed(true))
       .finally(() => setBusy(false));
   };
   return (
@@ -27,7 +32,7 @@ export default function AboutPanel({ status, onToggle }: { status: UpdateStatus;
               <span className="ml-3 px-3 py-1 rounded-lg whitespace-nowrap bg-accent/15 text-accent text-sm font-semibold">
                 {t('update.newVersion', { version: shown.latest.version })}
               </span>
-            ) : shown.enabled && shown.latest ? (
+            ) : comparable && shown.enabled && shown.latest ? (
               <span className="ml-3 px-3 py-1 rounded-lg whitespace-nowrap bg-emerald-500/15 text-emerald-300 text-sm font-semibold">
                 {t('update.upToDate')}
               </span>
@@ -57,6 +62,7 @@ export default function AboutPanel({ status, onToggle }: { status: UpdateStatus;
           <span aria-hidden="true" className={`absolute top-1 w-7 h-7 rounded-full bg-white ${shown.enabled ? 'left-8' : 'left-1'}`} />
         </button>
       </div>
+      {failed && <p className="mt-3 text-danger">{t('update.saveFailed')}</p>}
     </Panel>
   );
 }

@@ -146,6 +146,7 @@
     "madeBy": "Made by",
     "aboutDownload": "Download openpsapp.elf from {{page}} and load it with your loader. Your data and the website link stay.",
     "check": "Tell me when a new version is out",
-    "checkHint": "The PS5 asks {{host}} when the app opens and once a day. Only the app version is sent."
+    "checkHint": "The PS5 asks {{host}} shortly after the app opens and once a day. Only the app version is sent.",
+    "saveFailed": "Could not save the setting. Try again."
   }
 }
