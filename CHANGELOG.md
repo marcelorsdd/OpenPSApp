@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The README lists the firmware versions OpenPSApp was tested on, and says plainly that every other version is untested. A new compatibility report form lets you tell us how it runs on yours.
+
 ### Fixed
 
 - Trophies are counted as earned whenever the console marks them earned. OpenPSApp used to require one exact flag value and two timestamps, which not every earned trophy has, so some profiles showed 0 earned trophies for games they had played.
