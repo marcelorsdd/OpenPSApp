@@ -63,8 +63,12 @@ describe('UpdateBanner', () => {
       fireEvent.click(open);
     });
     const dialog = screen.getByRole('dialog', { name: "What's new in v0.3.6" });
-    expect(dialog).toBeTruthy();
+    expect(dialog.closest('[role="status"]')).toBeNull();
     const close = screen.getByRole('button', { name: 'Close' });
+    expect(document.activeElement).toBe(close);
+    act(() => {
+      fireEvent.keyDown(dialog, { key: 'Tab' });
+    });
     expect(document.activeElement).toBe(close);
     act(() => {
       fireEvent.keyDown(dialog, { key: 'Escape' });
@@ -85,14 +89,20 @@ describe('AboutPanel', () => {
   });
 
   it('turns the update check off and on', async () => {
-    const onToggle = vi.fn().mockResolvedValue(undefined);
+    const onToggle = vi.fn((enabled: boolean) => Promise.resolve(status({ enabled })));
     render(<AboutPanel status={status()} onToggle={onToggle} />);
     const toggle = screen.getByRole('switch', { name: 'Tell me when a new version is out' });
     expect(toggle.getAttribute('aria-checked')).toBe('true');
     await act(async () => {
       fireEvent.click(toggle);
-      await Promise.resolve();
+      await new Promise((resolve) => setTimeout(resolve, 0));
     });
     expect(onToggle).toHaveBeenCalledWith(false);
+    expect(toggle.getAttribute('aria-checked')).toBe('false');
+    await act(async () => {
+      fireEvent.click(toggle);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(onToggle).toHaveBeenLastCalledWith(true);
   });
 });
