@@ -1,0 +1,59 @@
+name: Compatibility report
+description: Tell us whether OpenPSApp works on your firmware, even when everything works.
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports fill the [Tested firmware](https://github.com/marcelorsdd/OpenPSApp#tested-firmware) table in the README.
+
+        Leave out console ids, PSN ids, tokens and your IP addresses.
+  - type: input
+    id: firmware
+    attributes:
+      label: PS5 firmware version
+      description: Settings → System → System Software → Console Information.
+      placeholder: '9.60'
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Console model
+      options:
+        - PS5 (standard)
+        - PS5 Digital Edition
+        - PS5 Slim
+        - PS5 Pro
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OpenPSApp version
+      description: The `version` field of `http://<console-ip>:7777/api/v1/health`.
+      placeholder: v0.3.4
+    validations:
+      required: true
+  - type: input
+    id: jailbreak
+    attributes:
+      label: Jailbreak and payload loader
+      placeholder: Y2JB with elfldr, Prospero Manager, ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What did you check that works?
+      description: Leave unchecked what fails or what you did not try.
+      options:
+        - label: The app opens from the Media-tab tile
+        - label: Playtime shows for my games
+        - label: Trophies show, with the same earned count as the console's Trophies screen
+        - label: Linking the console and syncing to openpsapp.com
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything that did not work
+      description: What you saw, and the exact message if there was one.

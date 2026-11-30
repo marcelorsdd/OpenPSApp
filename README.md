@@ -31,6 +31,7 @@ OpenPSApp is homebrew for a jailbroken PS5. A jailbroken console has no PlayStat
 - [What it does](#what-it-does)
 - [Screenshots](#screenshots)
 - [Requirements](#requirements)
+- [Tested firmware](#tested-firmware)
 - [Install](#install)
 - [First launch](#first-launch)
 - [Using it](#using-it)
@@ -85,9 +86,24 @@ OpenPSApp is homebrew for a jailbroken PS5. A jailbroken console has no PlayStat
 
 ## Requirements
 
-- A jailbroken PS5 that can load ELF payloads built with [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk), for example through elfldr (port 9021) or Prospero Manager. Which firmware versions work depends on your jailbreak, not on OpenPSApp.
+- A jailbroken PS5 that can load ELF payloads built with [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk), for example through elfldr (port 9021) or Prospero Manager. OpenPSApp has been tested only on the firmware versions listed in [Tested firmware](#tested-firmware).
 - To open it from a phone or computer: that device on the same network as the PS5.
 - For the website: internet on the PS5 and an account on the website. See [The website](#the-website-optional).
+
+## Tested firmware
+
+OpenPSApp has been tested **only** on the firmware versions in this table. Every other version is **untested**. It may still work, because OpenPSApp only reads the playtime and trophy files the console already keeps, but nobody has confirmed it.
+
+| Firmware | Result | How it was tested | OpenPSApp version | Date |
+| --- | --- | --- | --- | --- |
+| 13.60 | Works: playtime, trophies, Media-tab tile, website sync | The developer's own PS5 | v0.3.1 | 2026-11-16 |
+| 6.02 | Playtime fixed in v0.3.3; the reporter has not confirmed it yet | Report from a user in [#18](https://github.com/marcelorsdd/OpenPSApp/issues/18) | v0.3.3 | 2026-11-19 |
+
+"Works" means someone ran that OpenPSApp version on that firmware and checked each listed feature by hand.
+
+The developer's PS5 is no longer jailbroken, so newer versions are not run on a console before release. They are checked with automated tests, with real files copied from that 13.60 console, and with reports from users.
+
+Running it on a firmware that is not in the table? Please send a [compatibility report](https://github.com/marcelorsdd/OpenPSApp/issues/new?template=compatibility_report.yml), whether it works or not. Each confirmed report adds a row.
 
 ## Install
 
