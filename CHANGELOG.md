@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-11-30
+
 ### Added
 
 - The README lists the firmware versions OpenPSApp was tested on, and says plainly that every other version is untested. A new compatibility report form lets you tell us how it runs on yours.
@@ -114,7 +116,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Diagnostic endpoints, off by default (`"debug": true`).
 - Builds take their version from the git tag.
 
-[Unreleased]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.4...HEAD
+[0.3.4]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/marcelorsdd/OpenPSApp/compare/v0.3.0...v0.3.1
