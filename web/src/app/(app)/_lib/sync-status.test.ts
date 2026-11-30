@@ -7,6 +7,8 @@ const device = (id: string, createdAt: string, lastSyncAt: string | null): Devic
   profileName: `P${id}`,
   createdAt,
   lastSyncAt,
+  appVersion: null,
+  appVersionLegacy: false,
 });
 
 describe('describeSync', () => {

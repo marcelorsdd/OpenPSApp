@@ -1,5 +1,7 @@
+import type { AppLatest } from '@openpsapp/contract/app';
 import type { DeviceInfo } from '@openpsapp/contract/pairing';
 import { formatDate, formatDateTime } from '@openpsapp/core';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { ConsoleTile } from '@/components/console-tile';
@@ -7,20 +9,26 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { ReleaseNotesDialog } from '../../_components/release-notes-dialog';
+import { updateStatus } from '../../_lib/update-status';
 import type { AccountTotals } from '../_types/account';
 
 export function ConsoleCard({
   device,
   totals,
+  latest,
   changeTo,
   onDisconnect,
 }: {
   device: DeviceInfo;
   totals: AccountTotals | null;
+  latest: AppLatest | null;
   changeTo: string;
   onDisconnect: () => void;
 }) {
   const { t, i18n } = useTranslation();
+  const [notesOpen, setNotesOpen] = useState(false);
+  const update = updateStatus(device, latest);
   const facts = [
     { label: t('account.console.connectedOn'), value: formatDate(device.createdAt, i18n.language) },
     { label: t('account.console.syncs'), value: t('account.console.syncInterval') },
@@ -81,6 +89,35 @@ export function ConsoleCard({
           </Button>
         </div>
       </div>
+      {latest && update !== 'none' && (
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-3 text-sm">
+            <span className="text-muted-foreground">{t('update.appOnPs5')}</span>
+            <span className="font-medium">
+              {update === 'legacy'
+                ? t('update.legacy')
+                : update === 'available'
+                  ? t('update.availableShort', { current: device.appVersion, version: latest.version })
+                  : t('update.upToDate', { version: device.appVersion })}
+            </span>
+          </div>
+          {update !== 'current' && (
+            <div className="rounded-lg border border-primary/40 bg-primary/10 p-4">
+              <div className="font-semibold">{t('update.howTo')}</div>
+              <p className="mt-1 text-sm text-muted-foreground">{t('update.howToText')}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <Button render={<a href={latest.downloadUrl} />} nativeButton={false}>
+                  {t('update.download', { version: latest.version })}
+                </Button>
+                <Button variant="ghost" onClick={() => setNotesOpen(true)}>
+                  {t('update.whatChanged')}
+                </Button>
+              </div>
+            </div>
+          )}
+          <ReleaseNotesDialog open={notesOpen} onOpenChange={setNotesOpen} latest={latest} current={device.appVersion} />
+        </div>
+      )}
       <Separator className="max-md:hidden" />
       <dl className="grid grid-cols-3 gap-4 max-md:hidden">
         {facts.map((fact) => (

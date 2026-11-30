@@ -223,7 +223,7 @@
     },
     "privacy": {
       "title": "Privacidad",
-      "description": "La PS5 envía solo lo que muestra la app: nombre del perfil, juegos, tiempo de juego y trofeos. Nunca envía IDs de la consola ni de PSN.",
+      "description": "La PS5 envía solo lo que muestra la app: nombre del perfil, juegos, tiempo de juego, trofeos y la versión de la app. Nunca envía IDs de la consola ni de PSN.",
       "whatIsSent": "Ver todo lo que se envía",
       "whatIsSentShort": "Qué se envía",
       "delete": "Borrar cuenta y datos"
@@ -288,7 +288,7 @@
       "sendsTrophies": "Trofeos y fechas",
       "sendsImages": "Iconos y portadas de los juegos",
       "never": "Nunca envía IDs de la consola ni de PSN",
-      "sendsShort": "Esta PS5 va a enviar el nombre del perfil, juegos, tiempo de juego, trofeos y portadas. Nunca envía IDs de la consola ni de PSN.",
+      "sendsShort": "Esta PS5 va a enviar el nombre del perfil, juegos, tiempo de juego, trofeos, portadas y la versión de la app. Nunca envía IDs de la consola ni de PSN.",
       "otherCode": "Usar otro código",
       "typeCode": "Escribir código",
       "scanAgain": "Escanear otro QR",
@@ -348,7 +348,7 @@
   },
   "privacy": {
     "title": "Política de Privacidad",
-    "updated": "Última actualización: 15 de noviembre de 2026",
+    "updated": "Última actualización: 30 de noviembre de 2026",
     "intro": "OpenPSApp es un homebrew gratuito y de código abierto para PS5, con un sitio web, openpsapp.com, donde sigues tu tiempo de juego y tus trofeos. Esta política explica qué reciben el sitio y su servidor, para qué y cómo borrarlo. OpenPSApp lo mantiene Marcelo Camargo, un desarrollador independiente, y no está afiliado a Sony Interactive Entertainment.",
     "sections": [
       {
@@ -356,7 +356,8 @@
         "body": ["Solo lo que el servicio necesita para funcionar:"],
         "items": [
           "Cuenta: al registrarte, nuestro proveedor de inicio de sesión, Clerk, recibe tu correo electrónico y, si inicias sesión con Google o Discord, el nombre y la foto de perfil que esos servicios comparten. Clerk también registra datos de inicio de sesión, como la hora, el navegador y la dirección IP, para proteger tu cuenta.",
-          "Datos de la consola, solo después de vincular una consola: el nombre de tu perfil de PS5, el idioma de la consola, tus juegos, tiempo de juego, trofeos y las imágenes de juegos y trofeos. Los juegos que ocultaste también se envían, marcados como ocultos.",
+          "Datos de la consola, solo después de vincular una consola: el nombre de tu perfil de PS5, el idioma de la consola, tus juegos, tiempo de juego, trofeos y las imágenes de juegos y trofeos, además de la versión de OpenPSApp que usa la consola. Los juegos que ocultaste también se envían, marcados como ocultos.",
+          "Consulta de actualización: una vez al día, OpenPSApp en la consola pregunta al servidor cuál es la versión más reciente, aunque no haya una consola vinculada. La petición lleva solo la versión de OpenPSApp. Puedes desactivarla en la pantalla Cuenta de la PS5.",
           "Registros técnicos: el servidor registra las solicitudes, como la hora, la dirección solicitada y la dirección IP, para mantener el servicio funcionando y evitar abusos. Se descartan automáticamente."
         ]
       },
@@ -498,5 +499,24 @@
         "body": ["marcelorsdd@gmail.com"]
       }
     ]
+  },
+  "update": {
+    "bannerAvailable": "Tu PS5 tiene la {{current}}. Ya salió la {{version}}.",
+    "bannerLegacy": "Tu PS5 tiene una versión antigua de OpenPSApp. Actualiza a la {{version}}.",
+    "download": "Descargar {{version}}",
+    "dismiss": "Cerrar aviso",
+    "appOnPs5": "App en la PS5",
+    "upToDate": "{{version}} · actualizada",
+    "availableShort": "{{current}} · {{version}} disponible",
+    "legacy": "Versión antigua",
+    "howTo": "Cómo actualizar",
+    "howToText": "Descarga openpsapp.elf y cárgalo en tu loader, como la primera vez. Tus datos y la conexión con el sitio se mantienen.",
+    "whatChanged": "Qué cambió",
+    "notesTitle": "Qué cambió en la {{version}}",
+    "notesMeta": "Publicada el {{date}} · texto de GitHub, en inglés",
+    "notesMetaCurrent": "Publicada el {{date}} · tu PS5 tiene la {{current}} · texto de GitHub, en inglés",
+    "noNotes": "Sin notas para esta versión.",
+    "viewOnGitHub": "Ver en GitHub",
+    "close": "Cerrar"
   }
 }

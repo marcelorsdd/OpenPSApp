@@ -223,7 +223,7 @@
     },
     "privacy": {
       "title": "Privacidade",
-      "description": "O PS5 envia só o que o app mostra: nome do perfil, jogos, tempo jogado e troféus. Nunca envia IDs do console nem da PSN.",
+      "description": "O PS5 envia só o que o app mostra: nome do perfil, jogos, tempo jogado, troféus e a versão do app. Nunca envia IDs do console nem da PSN.",
       "whatIsSent": "Ver tudo o que é enviado",
       "whatIsSentShort": "O que é enviado",
       "delete": "Apagar conta e dados"
@@ -288,7 +288,7 @@
       "sendsTrophies": "Troféus e datas",
       "sendsImages": "Ícones e capas dos jogos",
       "never": "Nunca envia IDs do console nem da PSN",
-      "sendsShort": "Este PS5 vai enviar nome do perfil, jogos, tempo jogado, troféus e as capas. Nunca envia IDs do console nem da PSN.",
+      "sendsShort": "Este PS5 vai enviar nome do perfil, jogos, tempo jogado, troféus, as capas e a versão do app. Nunca envia IDs do console nem da PSN.",
       "otherCode": "Usar outro código",
       "typeCode": "Digitar código",
       "scanAgain": "Escanear outro QR",
@@ -348,7 +348,7 @@
   },
   "privacy": {
     "title": "Política de Privacidade",
-    "updated": "Última atualização: 15 de novembro de 2026",
+    "updated": "Última atualização: 30 de novembro de 2026",
     "intro": "O OpenPSApp é um homebrew gratuito e de código aberto para o PS5, com um site, openpsapp.com, onde você acompanha seu tempo de jogo e seus troféus. Esta política explica o que o site e o servidor recebem, por quê e como apagar. O OpenPSApp é mantido por Marcelo Camargo, um desenvolvedor independente, e não tem relação com a Sony Interactive Entertainment.",
     "sections": [
       {
@@ -356,7 +356,8 @@
         "body": ["Só o que o serviço precisa para funcionar:"],
         "items": [
           "Conta: ao se cadastrar, nosso provedor de login, o Clerk, recebe seu e-mail e, se você entrar com Google ou Discord, o nome e a foto de perfil que esses serviços compartilham. O Clerk também registra dados de login, como horário, navegador e endereço IP, para proteger sua conta.",
-          "Dados do console, só depois que você vincula um console: o nome do seu perfil no PS5, o idioma do console, seus jogos, tempo de jogo, troféus e as imagens de jogos e troféus. Jogos que você ocultou também são enviados, marcados como ocultos.",
+          "Dados do console, só depois que você vincula um console: o nome do seu perfil no PS5, o idioma do console, seus jogos, tempo de jogo, troféus e as imagens de jogos e troféus, além da versão do OpenPSApp que o console usa. Jogos que você ocultou também são enviados, marcados como ocultos.",
+          "Consulta de atualização: uma vez por dia, o OpenPSApp no console pergunta ao servidor qual é a versão mais recente, mesmo sem console vinculado. O pedido leva só a versão do OpenPSApp. Dá para desligar na tela Conta do PS5.",
           "Registros técnicos: o servidor registra as requisições, como horário, endereço acessado e endereço IP, para manter o serviço funcionando e impedir abusos. Esses registros são descartados automaticamente."
         ]
       },
@@ -498,5 +499,24 @@
         "body": ["marcelorsdd@gmail.com"]
       }
     ]
+  },
+  "update": {
+    "bannerAvailable": "Seu PS5 usa a {{current}}. A {{version}} já saiu.",
+    "bannerLegacy": "Seu PS5 usa uma versão antiga do OpenPSApp. Atualize para a {{version}}.",
+    "download": "Baixar {{version}}",
+    "dismiss": "Fechar aviso",
+    "appOnPs5": "App no PS5",
+    "upToDate": "{{version}} · atualizado",
+    "availableShort": "{{current}} · {{version}} disponível",
+    "legacy": "Versão antiga",
+    "howTo": "Como atualizar",
+    "howToText": "Baixe o openpsapp.elf e carregue no seu loader, como da primeira vez. Seus dados e a conexão com o site continuam.",
+    "whatChanged": "O que mudou",
+    "notesTitle": "O que mudou na {{version}}",
+    "notesMeta": "Publicada em {{date}} · texto do GitHub, em inglês",
+    "notesMetaCurrent": "Publicada em {{date}} · seu PS5 usa a {{current}} · texto do GitHub, em inglês",
+    "noNotes": "Sem notas para esta versão.",
+    "viewOnGitHub": "Ver no GitHub",
+    "close": "Fechar"
   }
 }

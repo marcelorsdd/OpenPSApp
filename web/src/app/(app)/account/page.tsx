@@ -2,6 +2,7 @@ import { useClerk } from '@clerk/react';
 import { useTranslation } from 'react-i18next';
 import { ErrorState } from '@/components/error-state';
 import { PageLoader } from '@/components/page-loader';
+import { useAppLatest } from '@/hooks/use-app-latest';
 import { useDevices } from '@/hooks/use-devices';
 import { useProfile } from '@/hooks/use-profile';
 import { paths, SYNC_DOC_URL } from '@/lib/links';
@@ -22,6 +23,7 @@ export default function AccountPage() {
   const { t } = useTranslation();
   const clerk = useClerk();
   const devices = useDevices();
+  const latest = useAppLatest();
   const profile = useProfile();
   const device = currentDevice(devices.data);
   const disconnect = useDisconnect(device?.id ?? null);
@@ -38,6 +40,7 @@ export default function AccountPage() {
         <ConsoleCard
           device={device}
           totals={accountTotals(profile.data)}
+          latest={latest.data ?? null}
           changeTo={paths.link}
           onDisconnect={() => disconnect.setOpen(true)}
         />

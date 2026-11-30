@@ -223,7 +223,7 @@
     },
     "privacy": {
       "title": "Privacy",
-      "description": "The PS5 sends only what the app shows: profile name, games, playtime and trophies. It never sends console or PSN IDs.",
+      "description": "The PS5 sends only what the app shows: profile name, games, playtime, trophies and the app version. It never sends console or PSN IDs.",
       "whatIsSent": "See everything that is sent",
       "whatIsSentShort": "What is sent",
       "delete": "Delete account and data"
@@ -288,7 +288,7 @@
       "sendsTrophies": "Trophies and dates",
       "sendsImages": "Game icons and covers",
       "never": "It never sends console or PSN IDs",
-      "sendsShort": "This PS5 will send profile name, games, playtime, trophies and covers. It never sends console or PSN IDs.",
+      "sendsShort": "This PS5 will send profile name, games, playtime, trophies, covers and the app version. It never sends console or PSN IDs.",
       "otherCode": "Use another code",
       "typeCode": "Type code",
       "scanAgain": "Scan another QR",
@@ -348,7 +348,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "updated": "Last updated: November 15, 2026",
+    "updated": "Last updated: November 30, 2026",
     "intro": "OpenPSApp is a free, open-source homebrew for the PS5, with a website, openpsapp.com, where you can follow your playtime and trophies. This policy explains what the website and its server receive, why, and how to delete it. OpenPSApp is run by Marcelo Camargo, an individual developer, and is not affiliated with Sony Interactive Entertainment.",
     "sections": [
       {
@@ -356,7 +356,8 @@
         "body": ["Only what the service needs to work:"],
         "items": [
           "Account: when you sign up, our sign-in provider, Clerk, receives your e-mail address and, if you sign in with Google or Discord, the name and profile picture those services share. Clerk also records sign-in details such as the time, browser and IP address, to keep your account secure.",
-          "Console data, only after you link a console: your PS5 profile name, the console language, your games, playtime, trophies, and game and trophy images. Games you hid are sent too, marked as hidden.",
+          "Console data, only after you link a console: your PS5 profile name, the console language, your games, playtime, trophies, and game and trophy images, and the OpenPSApp version the console runs. Games you hid are sent too, marked as hidden.",
+          "Update check: once a day, OpenPSApp on the console asks the server which version is the newest, even if no console is linked. The request carries only the OpenPSApp version. You can turn it off in the Account screen on the PS5.",
           "Technical logs: the server records requests, such as the time, the address requested and the IP address, to keep the service running and to stop abuse. They are rotated automatically."
         ]
       },
@@ -496,5 +497,24 @@
         "body": ["marcelorsdd@gmail.com"]
       }
     ]
+  },
+  "update": {
+    "bannerAvailable": "Your PS5 has {{current}}. {{version}} is out.",
+    "bannerLegacy": "Your PS5 has an old version of OpenPSApp. Update to {{version}}.",
+    "download": "Download {{version}}",
+    "dismiss": "Dismiss",
+    "appOnPs5": "App on the PS5",
+    "upToDate": "{{version}} · up to date",
+    "availableShort": "{{current}} · {{version}} available",
+    "legacy": "Old version",
+    "howTo": "How to update",
+    "howToText": "Download openpsapp.elf and load it with your loader, as the first time. Your data and the website link stay.",
+    "whatChanged": "What changed",
+    "notesTitle": "What changed in {{version}}",
+    "notesMeta": "Released {{date}} · text from GitHub, in English",
+    "notesMetaCurrent": "Released {{date}} · your PS5 has {{current}} · text from GitHub, in English",
+    "noNotes": "No notes for this version.",
+    "viewOnGitHub": "View on GitHub",
+    "close": "Close"
   }
 }
