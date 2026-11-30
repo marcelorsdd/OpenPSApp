@@ -9,6 +9,7 @@ import ErrorBox from '@/components/ui/ErrorBox';
 import Loading from '@/components/ui/Loading';
 import Section from '@/components/ui/Section';
 import Stat from '@/components/ui/Stat';
+import UpdateBanner from '@/components/update/UpdateBanner';
 import { combine, useApi } from '@/hooks/useApi';
 import { endpoints } from '@/services/api';
 
@@ -18,6 +19,7 @@ export default function ProfilePage() {
   const games = useApi(endpoints.games);
   const sets = useApi(endpoints.trophySets);
   const earned = useApi(endpoints.earnedTrophies());
+  const update = useApi(endpoints.update);
   const [showHidden, setShowHidden] = useState(false);
   const status = combine(profile, games);
 
@@ -32,6 +34,7 @@ export default function ProfilePage() {
 
   return (
     <>
+      <UpdateBanner status={update.data} />
       <div className="flex items-center">
         <div className="w-20 h-20 rounded-full bg-accent flex items-center justify-center text-3xl font-bold">
           {(user?.name ?? '?').slice(0, 1).toUpperCase()}
@@ -67,6 +70,8 @@ export default function ProfilePage() {
       </Section>
 
       {progress && <MonthCard earned={progress.earned} sets={progress.sets} />}
+
+      {update.data && <p className="mt-12 text-center text-sm text-muted">OpenPSApp {update.data.current} · by marcelorsdd</p>}
     </>
   );
 }

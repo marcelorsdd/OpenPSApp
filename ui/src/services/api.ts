@@ -1,5 +1,6 @@
 import type { EarnedTrophy, Game, Health, Profile, Trophy, TrophySet } from '@/types/api';
 import type { CloudStatus } from '@/types/cloud';
+import type { UpdateStatus } from '@/types/update';
 
 export type Endpoint<T> = string & { readonly __response?: T };
 
@@ -17,6 +18,7 @@ export const endpoints = {
   earnedTrophies: (limit?: number) =>
     endpoint<EarnedTrophy[]>(limit ? `/api/v1/trophies/earned?limit=${limit}` : '/api/v1/trophies/earned'),
   cloud: endpoint<CloudStatus>('/api/v1/cloud'),
+  update: endpoint<UpdateStatus>('/api/v1/update'),
 };
 
 export class ApiError extends Error {
@@ -48,3 +50,10 @@ export const get = <T>(endpoint: Endpoint<T>) => request<T>(endpoint);
 export const setGameHidden = (titleId: string, hidden: boolean) => post<Game>(`/api/v1/games/${id(titleId)}/${hidden ? 'hide' : 'unhide'}`);
 
 export const cloudAction = (action: 'link' | 'unlink' | 'sync') => post<CloudStatus>(`/api/v1/cloud/${action}`);
+
+export const setUpdateCheck = (enabled: boolean) =>
+  request<UpdateStatus>('/api/v1/update/settings', {
+    method: 'POST',
+    headers: { ...CONSOLE_HEADERS, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ enabled }),
+  });
