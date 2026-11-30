@@ -16,7 +16,7 @@ constexpr size_t kStreamHeader = 48;
 constexpr size_t kDirEntrySize = 32;
 constexpr uint32_t kOwnerTag = 0x2;
 constexpr uint32_t kStateTag = 0x800;
-constexpr uint32_t kEarnedFlags = 0x11;
+constexpr uint32_t kEarnedBit = 0x1;
 constexpr int64_t kEpochOffsetSeconds = 62135596800LL;
 
 struct RecordTable {
@@ -117,8 +117,8 @@ bool ParseTrophyStates(std::string_view file, std::vector<TrophyState> *out, std
         uint32_t flags = bytes::Be32(stream, rec + 0x14);
         uint64_t earned_time = bytes::Be64(stream, rec + 0x20);
         uint64_t second_time = bytes::Be64(stream, rec + 0x30);
-        s.earned = flags == kEarnedFlags && earned_time != 0 && second_time != 0;
-        s.earned_at = s.earned ? TrophyTimeToUnix(earned_time) : 0;
+        s.earned = (flags & kEarnedBit) != 0;
+        s.earned_at = s.earned ? TrophyTimeToUnix(earned_time ? earned_time : second_time) : 0;
         out->push_back(s);
     }
     return true;

@@ -42,19 +42,29 @@ TEST(t2pd_reads_states_with_earned_rule) {
         {1, 0x11, 1762545600, 1762545600},
         {2, 0x10, 0, 1762546000},
         {3, 0x11, 1762545600, 0},
+        {4, 0x01, 1700000000, 0},
+        {5, 0x01, 0, 1700000500},
+        {6, 0x01, 0, 0},
     });
     std::vector<TrophyState> states;
     std::string err;
     CHECK(ParseTrophyStates(bytes, &states, &err));
     CHECK_EQ(err, std::string(""));
-    CHECK_EQ(states.size(), size_t(4));
-    if (states.size() == 4) {
+    CHECK_EQ(states.size(), size_t(7));
+    if (states.size() == 7) {
         CHECK(!states[0].earned);
         CHECK(states[1].earned);
         CHECK_EQ(states[1].earned_at, int64_t(1762545600));
         CHECK(!states[2].earned);
         CHECK_EQ(states[2].earned_at, int64_t(0));
-        CHECK(!states[3].earned);
+        CHECK(states[3].earned);
+        CHECK_EQ(states[3].earned_at, int64_t(1762545600));
+        CHECK(states[4].earned);
+        CHECK_EQ(states[4].earned_at, int64_t(1700000000));
+        CHECK(states[5].earned);
+        CHECK_EQ(states[5].earned_at, int64_t(1700000500));
+        CHECK(states[6].earned);
+        CHECK_EQ(states[6].earned_at, int64_t(0));
     }
 }
 
