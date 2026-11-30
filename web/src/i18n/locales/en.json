@@ -357,7 +357,7 @@
         "items": [
           "Account: when you sign up, our sign-in provider, Clerk, receives your e-mail address and, if you sign in with Google or Discord, the name and profile picture those services share. Clerk also records sign-in details such as the time, browser and IP address, to keep your account secure.",
           "Console data, only after you link a console: your PS5 profile name, the console language, your games, playtime, trophies, and game and trophy images, and the OpenPSApp version the console runs. Games you hid are sent too, marked as hidden.",
-          "Update check: once a day, OpenPSApp on the console asks the server which version is the newest, even if no console is linked. The request carries only the OpenPSApp version and, like any request, reaches the server from your network's IP address. You can turn it off in the Account screen on the PS5.",
+          "Update check: once a day, OpenPSApp on the console asks the server which version is the newest, even if no console is linked. The request carries only the OpenPSApp version and, like any request, reaches the server from your network's IP address. The server only adds 1 to that version's count for the day and keeps nothing else from the request, not even the IP address. You can turn it off in the Account screen on the PS5.",
           "Technical logs: the server records requests, such as the time, the address requested and the IP address, to keep the service running and to stop abuse. They are rotated automatically."
         ]
       },

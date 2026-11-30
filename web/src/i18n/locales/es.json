@@ -357,7 +357,7 @@
         "items": [
           "Cuenta: al registrarte, nuestro proveedor de inicio de sesión, Clerk, recibe tu correo electrónico y, si inicias sesión con Google o Discord, el nombre y la foto de perfil que esos servicios comparten. Clerk también registra datos de inicio de sesión, como la hora, el navegador y la dirección IP, para proteger tu cuenta.",
           "Datos de la consola, solo después de vincular una consola: el nombre de tu perfil de PS5, el idioma de la consola, tus juegos, tiempo de juego, trofeos y las imágenes de juegos y trofeos, además de la versión de OpenPSApp que usa la consola. Los juegos que ocultaste también se envían, marcados como ocultos.",
-          "Consulta de actualización: una vez al día, OpenPSApp en la consola pregunta al servidor cuál es la versión más reciente, aunque no haya una consola vinculada. La petición lleva solo la versión de OpenPSApp y, como cualquier petición, llega al servidor desde la dirección IP de tu red. Puedes desactivarla en la pantalla Cuenta de la PS5.",
+          "Consulta de actualización: una vez al día, OpenPSApp en la consola pregunta al servidor cuál es la versión más reciente, aunque no haya una consola vinculada. La petición lleva solo la versión de OpenPSApp y, como cualquier petición, llega al servidor desde la dirección IP de tu red. El servidor solo suma 1 al recuento de esa versión en el día y no guarda nada más de la petición, ni siquiera la dirección IP. Puedes desactivarla en la pantalla Cuenta de la PS5.",
           "Registros técnicos: el servidor registra las solicitudes, como la hora, la dirección solicitada y la dirección IP, para mantener el servicio funcionando y evitar abusos. Se descartan automáticamente."
         ]
       },
