@@ -1,8 +1,8 @@
 # What OpenPSApp sends to the cloud
 
-OpenPSApp works fully offline on the console. Sending data to the cloud is optional. It starts only when a console profile is linked to an account, on the official server `https://openpsapp.com` or the one set in the `server` key of `/data/openpsapp/config.json`. This page lists everything the console sends, when it sends it, and what it never sends. The message shapes are in [`contract/`](contract/) (MIT).
+OpenPSApp works fully offline on the console. Sending data to the cloud is optional. It starts only when a console profile is linked to an account (the one exception is the [update check](#the-update-check), which you can turn off), on the official server `https://openpsapp.com` or the one set in the `server` key of `/data/openpsapp/config.json`. This page lists everything the console sends, when it sends it, and what it never sends. The message shapes are in [`contract/`](contract/) (MIT).
 
-The console talks only to the server set in `server`. Every request carries the header `User-Agent: OpenPSApp`; after linking, it also carries the console's token.
+The console talks only to the server set in `server`. Every request carries the header `User-Agent: OpenPSApp/<version>`, for example `OpenPSApp/v0.3.5`. After linking, it also carries the console's token. The server keeps the version of each linked console, so the website can tell you when it is out of date.
 
 ## Linking a console
 
@@ -54,6 +54,12 @@ If a sync fails, the console tries again a minute later. Each time, the console 
 **Images** (`PUT /api/v1/sync/assets/<id>`), only when the server does not have them yet:
 
 - game icons, game key art and trophy images. The id is the SHA-256 of the image, so an image already uploaded by anyone is never sent again.
+
+## The update check
+
+About 30 seconds after OpenPSApp starts, and then once a day, the console asks the server for the newest release (`GET /api/v1/app/latest`). It does this even when no profile is linked. The request sends nothing but the `User-Agent` above. The answer holds the version, its date, the links to that release on GitHub and its release notes.
+
+When a newer version is out, the console shows one notification per version and a banner in the app. To turn the check off, use **Tell me when a new version is out** on the console's Account screen, or set `"updateCheck": false` in `config.json`. The console then makes no request until you link it.
 
 ## What is never sent
 

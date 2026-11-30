@@ -55,6 +55,8 @@ Every response is JSON unless noted. Errors are `{"error":"<code>"}` with a snak
 | `POST /api/v1/cloud/link`                    | Asks the server for a pairing code. Console only (see below).                                                   |
 | `POST /api/v1/cloud/unlink`                  | Cancels a pairing code, or unlinks the profile and queues its token for revocation. Console only.              |
 | `POST /api/v1/cloud/sync`                    | Syncs now. Console only.                                                                                        |
+| `GET /api/v1/update`                         | Update status: `current`, `host`, `enabled`, `available`, `checkedAt`, and `latest` (version, date, release and download links, notes) or `null`. |
+| `POST /api/v1/update/settings`               | Body `{"enabled": bool}`. Saves `updateCheck` in `config.json` and answers the update status. Needs the `X-OpenPSApp: 1` header. |
 | `GET /`, `GET /:file`, `GET /assets/:file`   | The embedded UI, plus `licenses.txt`                                                                            |
 
 Only with `"debug": true` in `config.json`. These expose console files and ids to the network:
