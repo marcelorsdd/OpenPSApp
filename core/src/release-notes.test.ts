@@ -45,4 +45,13 @@ describe('parseReleaseNotes', () => {
     expect(parseReleaseNotes('  \n\n')).toEqual([]);
     expect(parseReleaseNotes(Array.from({ length: 500 }, (_, i) => `# H${i}`).join('\n'))).toHaveLength(400);
   });
+
+  it('reads markers followed by long runs of spaces', () => {
+    const gap = ' '.repeat(20_000);
+    expect(parseReleaseNotes(`#${gap}Title\n\n*${gap}item\n\n-${gap}\n`)).toEqual([
+      { kind: 'heading', level: 1, spans: [{ kind: 'text', text: 'Title' }] },
+      { kind: 'list', items: [[{ kind: 'text', text: 'item' }]] },
+      { kind: 'paragraph', spans: [{ kind: 'text', text: '-' }] },
+    ]);
+  });
 });

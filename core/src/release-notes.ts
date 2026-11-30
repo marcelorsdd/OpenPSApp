@@ -7,8 +7,8 @@ export type NoteBlock =
   { kind: 'heading'; level: number; spans: NoteSpan[] } | { kind: 'list'; items: NoteSpan[][] } | { kind: 'paragraph'; spans: NoteSpan[] };
 
 const MAX_BLOCKS = 400;
-const HEADING = /^(#{1,6})\s+(.*)$/;
-const ITEM = /^[-*]\s+(.*)$/;
+const HEADING = /^(#{1,6})\s+(\S.*)$/;
+const ITEM = /^[-*]\s+(\S.*)$/;
 const INDENTED = /^\s{2,}/;
 
 function parseSpans(text: string): NoteSpan[] {
