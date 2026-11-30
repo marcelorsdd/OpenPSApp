@@ -98,6 +98,7 @@ TEST(update_checker_asks_the_server_and_notifies_once_per_version) {
         CHECK(Has(status, R"("available":true)"));
         CHECK(Has(status, R"("version":"v0.3.6")"));
         CHECK(Has(status, R"("checkedAt":"20)"));
+        CHECK(Has(status, R"("host":"api.openpsapp.test")"));
     }
     update::UpdateChecker again("https://api.openpsapp.test", "v0.3.5", state, server.transport(), notify);
     CHECK(again.Check());
