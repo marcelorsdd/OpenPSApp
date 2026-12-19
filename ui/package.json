@@ -13,25 +13,25 @@
   "dependencies": {
     "@openpsapp/contract": "0.1.0",
     "@openpsapp/core": "0.1.0",
-    "i18next": "27.1.3",
+    "i18next": "27.2.11",
     "qrcode-generator": "2.0.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-i18next": "18.0.2"
+    "react-i18next": "18.0.3"
   },
   "devDependencies": {
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
-    "@types/node": "24.19.2",
-    "@types/react": "19.3.0",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
-    "autoprefixer": "10.6.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "autoprefixer": "10.7.1",
     "jsdom": "31.0.1",
-    "postcss": "8.5.33",
+    "postcss": "8.5.34",
     "tailwindcss": "3.4.19",
     "typescript": "7.0.2",
-    "vite": "8.3.8",
-    "vitest": "5.1.0"
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
   }
 }
