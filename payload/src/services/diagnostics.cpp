@@ -1,5 +1,7 @@
 #include "services/diagnostics.hpp"
 
+#include <algorithm>
+
 #include "formats/appdb.hpp"
 #include "formats/t2pd.hpp"
 #include "platform/platform.hpp"
@@ -16,7 +18,10 @@ AppDbReport InspectAppDb() {
     for (const std::string &t : report.tables) {
         bool iconinfo = t.rfind(layout::kIconInfoPrefix, 0) == 0;
         if (!iconinfo && t != "tbl_contentinfo" && t != "tbl_appbrowse") continue;
-        report.details.push_back({t, db.RowCount(t), db.Columns(t), db.Sample(t, iconinfo ? 3 : 2)});
+        std::vector<std::string> columns = db.Columns(t);
+        bool has_title = std::find(columns.begin(), columns.end(), "titleId") != columns.end();
+        std::string games_first = has_title ? "(titleId LIKE 'PPSA%' OR titleId LIKE 'CUSA%') DESC" : "";
+        report.details.push_back({t, db.RowCount(t), columns, db.Sample(t, iconinfo ? 3 : 2, games_first)});
     }
     return report;
 }

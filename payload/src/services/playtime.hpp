@@ -23,6 +23,8 @@ struct GamePlaytime {
 struct PlaytimeReport {
     std::vector<GamePlaytime> games;
     std::vector<std::string> tables;
+    std::string played_column;
+    std::string last_played_column;
     std::string error;
 
     const GamePlaytime *Find(const std::string &title_id) const;

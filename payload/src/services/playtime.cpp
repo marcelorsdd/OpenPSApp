@@ -21,12 +21,17 @@ struct TitleMeta {
     bool is_app = false;
 };
 
+std::string FirstColumnName(const std::set<std::string> &cols, std::initializer_list<const char *> names) {
+    for (const char *name : names) {
+        if (cols.count(name)) return name;
+    }
+    return "";
+}
+
 std::string FirstColumn(const std::set<std::string> &cols, std::initializer_list<const char *> names,
                         const char *fallback) {
-    for (const char *name : names) {
-        if (cols.count(name)) return std::string("COALESCE(") + name + "," + fallback + ")";
-    }
-    return fallback;
+    std::string name = FirstColumnName(cols, names);
+    return name.empty() ? fallback : "COALESCE(" + name + "," + fallback + ")";
 }
 
 std::set<std::string> ColumnSet(const AppDb &db, const std::string &table) {
@@ -132,8 +137,13 @@ PlaytimeReport CollectPlaytime(const std::optional<platform::User> &user) {
 
     for (const std::string &table : report.tables) {
         std::set<std::string> cols = ColumnSet(db, table);
-        std::string played = FirstColumn(cols, {"playedTimeOnConsole", "gltTotalPlayedTime"}, "0");
-        std::string last = FirstColumn(cols, {"lastPlayedDateOnConsole", "gltlastPlayedDate", "lastAccessTime"}, "''");
+        static constexpr std::initializer_list<const char *> kPlayed = {"playedTimeOnConsole", "gltTotalPlayedTime"};
+        static constexpr std::initializer_list<const char *> kLast = {"lastPlayedDateOnConsole", "gltlastPlayedDate",
+                                                                      "lastAccessTime"};
+        if (report.played_column.empty()) report.played_column = FirstColumnName(cols, kPlayed);
+        if (report.last_played_column.empty()) report.last_played_column = FirstColumnName(cols, kLast);
+        std::string played = FirstColumn(cols, kPlayed, "0");
+        std::string last = FirstColumn(cols, kLast, "''");
         std::string sql = "SELECT titleId, " + played + ", " + last + " FROM " + table;
         db.ForEachRow(sql, {}, [&](const AppDb::Row &r) {
             std::string title_id = r.Text(0);

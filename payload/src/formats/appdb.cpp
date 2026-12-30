@@ -14,8 +14,23 @@ AppDb::~AppDb() {
     if (db_) sqlite3_close(db_);
 }
 
-bool AppDb::Open(const std::string &path, std::string *err) {
-    int rc = sqlite3_open_v2(path.c_str(), &db_, SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX, nullptr);
+namespace {
+std::string ImmutableUri(const std::string &path) {
+    std::string uri = "file:";
+    for (char c : path) {
+        if (c == '%') uri += "%25";
+        else if (c == '?') uri += "%3f";
+        else if (c == '#') uri += "%23";
+        else uri += c;
+    }
+    return uri + "?immutable=1";
+}
+}
+
+bool AppDb::Open(const std::string &path, std::string *err, bool immutable) {
+    std::string target = immutable ? ImmutableUri(path) : path;
+    int flags = SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX | (immutable ? SQLITE_OPEN_URI : 0);
+    int rc = sqlite3_open_v2(target.c_str(), &db_, flags, nullptr);
     if (rc != SQLITE_OK) {
         if (err) *err = path + ": " + (db_ ? sqlite3_errmsg(db_) : sqlite3_errstr(rc));
         if (db_) sqlite3_close(db_);
@@ -44,9 +59,10 @@ bool AppDb::ForEachRow(const std::string &sql, const std::vector<std::string> &a
         sqlite3_bind_text(stmt, static_cast<int>(i + 1), args[i].c_str(), -1, SQLITE_TRANSIENT);
     }
     Row row(stmt);
-    while (sqlite3_step(stmt) == SQLITE_ROW) fn(row);
+    int rc;
+    while ((rc = sqlite3_step(stmt)) == SQLITE_ROW) fn(row);
     sqlite3_finalize(stmt);
-    return true;
+    return rc == SQLITE_DONE;
 }
 
 std::vector<std::string> AppDb::Tables(const std::string &like) const {
@@ -70,11 +86,13 @@ int64_t AppDb::RowCount(const std::string &table) const {
     return count;
 }
 
-std::vector<std::vector<std::pair<std::string, std::string>>> AppDb::Sample(const std::string &table, int limit) const {
+std::vector<std::vector<std::pair<std::string, std::string>>> AppDb::Sample(const std::string &table, int limit,
+                                                                            const std::string &order_by) const {
     std::vector<std::vector<std::pair<std::string, std::string>>> rows;
     if (!IsSafeIdentifier(table)) return rows;
     sqlite3_stmt *stmt = nullptr;
-    std::string sql = "SELECT * FROM " + table + " LIMIT " + std::to_string(limit);
+    std::string sql = "SELECT * FROM " + table + (order_by.empty() ? "" : " ORDER BY " + order_by) + " LIMIT " +
+                      std::to_string(limit);
     if (sqlite3_prepare_v2(db_, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK) return rows;
     Row row(stmt);
     int cols = sqlite3_column_count(stmt);

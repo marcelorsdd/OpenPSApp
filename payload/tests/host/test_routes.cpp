@@ -3,7 +3,9 @@
 #include "fixture.hpp"
 #include "helpers.hpp"
 #include "routes/debug.hpp"
+#include "services/diagnostics.hpp"
 #include "services/hidden.hpp"
+#include "services/playtime.hpp"
 #include "test.hpp"
 #include "util/fs.hpp"
 
@@ -95,6 +97,17 @@ TEST(debug_sources_describe_app_db_tables) {
     std::string body = test::Get(app.router, "/api/v1/debug/sources").body;
     CHECK(body.find("\"appDb\":{\"path\":\"/system_data/priv/mms/app.db\",\"ok\":true") != std::string::npos);
     CHECK(body.find("\"details\":[{\"name\":\"tbl_") != std::string::npos);
+}
+
+TEST(debug_sources_sample_game_rows_before_system_apps) {
+    bool found = false;
+    for (const diagnostics::AppDbTable &t : diagnostics::InspectAppDb().details) {
+        if (t.name != "tbl_iconinfo_0515316669") continue;
+        found = true;
+        CHECK_EQ(t.sample.size(), size_t(3));
+        for (const auto &row : t.sample) CHECK(IsGameTitleId(row.front().second));
+    }
+    CHECK(found);
 }
 
 TEST(routes_link_games_and_sets_and_serve_trophy_icons) {

@@ -48,6 +48,7 @@ TEST(no_route_writes_console_data) {
         "/api/v1/trophy-sets",
         "/api/v1/trophy-sets/NPWR00001_00",
         "/api/v1/trophy-sets/NPWR00001_00/trophies",
+        "/api/v1/diagnostics",
         "/api/v1/debug/stats",
         "/api/v1/debug/sources",
         "/api/v1/debug/ls?path=/user/home",

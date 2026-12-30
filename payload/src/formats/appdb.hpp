@@ -28,7 +28,7 @@ public:
     AppDb(const AppDb &) = delete;
     AppDb &operator=(const AppDb &) = delete;
 
-    bool Open(const std::string &path, std::string *err);
+    bool Open(const std::string &path, std::string *err, bool immutable = false);
 
     bool ForEachRow(const std::string &sql, const std::vector<std::string> &args,
                     const std::function<void(const Row &)> &fn) const;
@@ -38,7 +38,8 @@ public:
     std::vector<std::string> Columns(const std::string &table) const;
     int64_t RowCount(const std::string &table) const;
 
-    std::vector<std::vector<std::pair<std::string, std::string>>> Sample(const std::string &table, int limit) const;
+    std::vector<std::vector<std::pair<std::string, std::string>>> Sample(const std::string &table, int limit,
+                                                                         const std::string &order_by = "") const;
 
     bool BackupTo(const std::string &path, std::string *err) const;
 

@@ -29,6 +29,7 @@ void RegisterGames(http::Router &router, const Context &ctx);
 void RegisterTrophies(http::Router &router, const Context &ctx);
 void RegisterIcons(http::Router &router, const Context &ctx);
 void RegisterDebug(http::Router &router, const Context &ctx);
+void RegisterDiagnostics(http::Router &router, const Context &ctx);
 void RegisterWeb(http::Router &router, const Context &ctx);
 void RegisterCloud(http::Router &router, const Context &ctx);
 void RegisterUpdate(http::Router &router, const Context &ctx);

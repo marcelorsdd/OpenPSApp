@@ -59,6 +59,8 @@ constexpr uint64_t kSystemAuthId = 0x4801000000000013ULL;
 
 const char *Name() { return "ps5"; }
 
+std::string FirmwareVersion() { return FormatFirmwareVersion(kernel_get_fw_version()); }
+
 bool Escalate(std::string *err) {
     pid_t pid = getpid();
     if (!kernel_get_proc(pid)) {

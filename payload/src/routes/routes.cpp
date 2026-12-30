@@ -7,6 +7,7 @@ void RegisterAll(http::Router &router, const Context &ctx) {
     RegisterGames(router, ctx);
     RegisterTrophies(router, ctx);
     RegisterIcons(router, ctx);
+    RegisterDiagnostics(router, ctx);
     RegisterDebug(router, ctx);
     RegisterCloud(router, ctx);
     RegisterUpdate(router, ctx);
