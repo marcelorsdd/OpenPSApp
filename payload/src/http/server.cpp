@@ -168,25 +168,31 @@ Server::~Server() {
     if (listen_fd_ >= 0) close(listen_fd_);
 }
 
-bool Server::Listen(uint16_t port, std::string *err) {
-    listen_fd_ = socket(AF_INET, SOCK_STREAM, 0);
-    if (listen_fd_ < 0) {
+int Server::OpenListener(uint16_t port, std::string *err) {
+    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (fd < 0) {
         if (err) *err = std::string("socket: ") + std::strerror(errno);
-        return false;
+        return -1;
     }
     int one = 1;
-    setsockopt(listen_fd_, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
+    setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
 
     sockaddr_in addr{};
     addr.sin_family = AF_INET;
     addr.sin_port = htons(port);
     addr.sin_addr.s_addr = htonl(INADDR_ANY);
-    if (bind(listen_fd_, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) != 0 || listen(listen_fd_, 16) != 0) {
+    if (bind(fd, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) != 0 || listen(fd, 16) != 0) {
         if (err) *err = "port " + std::to_string(port) + ": " + std::strerror(errno);
-        close(listen_fd_);
-        listen_fd_ = -1;
-        return false;
+        close(fd);
+        return -1;
     }
+    return fd;
+}
+
+bool Server::Listen(uint16_t port, std::string *err) {
+    listen_fd_ = OpenListener(port, err);
+    if (listen_fd_ < 0) return false;
+    sockaddr_in addr{};
     socklen_t addr_len = sizeof(addr);
     getsockname(listen_fd_, reinterpret_cast<sockaddr *>(&addr), &addr_len);
     port_ = ntohs(addr.sin_port);
@@ -195,16 +201,30 @@ bool Server::Listen(uint16_t port, std::string *err) {
 
 void Server::Serve() {
     serving_ = true;
+    int failed_with = 0;
+    std::string reopen_error;
     while (!stop_) {
         sockaddr_in addr{};
         socklen_t addr_len = sizeof(addr);
         int fd = accept(listen_fd_, reinterpret_cast<sockaddr *>(&addr), &addr_len);
         if (fd < 0) {
-            if (errno == EINTR || errno == ECONNABORTED) continue;
-            log::Error("accept: %s", std::strerror(errno));
-            usleep(100 * 1000);
+            int err = errno;
+            if (err == EINTR || err == ECONNABORTED || err == EAGAIN || err == EPROTO) continue;
+            if (err != failed_with) log::Error("accept: %s", std::strerror(err));
+            failed_with = err;
+            bool out_of_resources = err == EMFILE || err == ENFILE || err == ENOBUFS || err == ENOMEM;
+            if (!out_of_resources && !stop_) {
+                if (listen_fd_ >= 0) close(listen_fd_);
+                std::string why;
+                listen_fd_ = OpenListener(port_, &why);
+                if (listen_fd_ < 0 && why != reopen_error) log::Error("could not open the port again: %s", why.c_str());
+                reopen_error = listen_fd_ < 0 ? why : "";
+            }
+            sleep(1);
             continue;
         }
+        if (failed_with) log::Info("accepting connections again on port %u", unsigned(port_));
+        failed_with = 0;
         if (stop_) {
             close(fd);
             break;

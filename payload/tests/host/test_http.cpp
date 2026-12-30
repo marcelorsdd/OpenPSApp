@@ -1,4 +1,5 @@
 #include <arpa/inet.h>
+#include <fcntl.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <sys/time.h>
@@ -101,6 +102,18 @@ struct LiveServer {
     uint16_t port() const { return server.port(); }
 };
 
+int ListeningSocketOn(uint16_t port) {
+    for (int fd = 3; fd < 1024; ++fd) {
+        sockaddr_in addr{};
+        socklen_t len = sizeof(addr);
+        if (getsockname(fd, reinterpret_cast<sockaddr *>(&addr), &len) == 0 && addr.sin_family == AF_INET &&
+            ntohs(addr.sin_port) == port) {
+            return fd;
+        }
+    }
+    return -1;
+}
+
 http::Router EchoRouter() {
     http::Router router;
     router.Get("/x", [](const http::Request &) { return http::Json("{}"); });
@@ -174,6 +187,28 @@ TEST(router_matches_params_methods_and_misses) {
     CHECK_EQ(test::Call(router, "POST", "/games/PPSA01234").body, std::string(R"({"error":"method_not_allowed"})"));
     CHECK_EQ(test::Call(router, "POST", "/x").status, 200);
     CHECK_EQ(test::Get(router, "/x").status, 405);
+}
+
+TEST(live_server_reopens_its_socket_when_accept_keeps_failing) {
+    http::Router router = EchoRouter();
+    http::Server server(router);
+    std::string err;
+    CHECK(server.Listen(0, &err));
+    int listen_fd = ListeningSocketOn(server.port());
+    CHECK(listen_fd >= 0);
+    int not_a_socket = open("/dev/null", O_RDONLY);
+    CHECK(dup2(not_a_socket, listen_fd) == listen_fd);
+    close(not_a_socket);
+    std::thread thread([&server] { server.Serve(); });
+
+    std::string served;
+    for (int i = 0; i < 30 && served.empty(); ++i) {
+        served = Exchange(server.port(), "GET /x HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+        if (served.empty()) usleep(100 * 1000);
+    }
+    CHECK_EQ(StatusLine(served), std::string("HTTP/1.1 200 OK"));
+    server.Stop();
+    thread.join();
 }
 
 TEST(live_server_detects_itself_and_reads_post_bodies) {

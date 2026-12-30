@@ -24,6 +24,7 @@ public:
 
 private:
     void Handle(int fd, const std::string &peer);
+    static int OpenListener(uint16_t port, std::string *err);
 
     const Router &router_;
     ServerLimits limits_;
