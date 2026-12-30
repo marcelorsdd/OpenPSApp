@@ -57,6 +57,7 @@ Every response is JSON unless noted. Errors are `{"error":"<code>"}` with a snak
 | `POST /api/v1/cloud/sync`                    | Syncs now. Console only.                                                                                        |
 | `GET /api/v1/update`                         | Update status: `current`, `host`, `enabled`, `available`, `checkedAt`, and `latest` (version, date, release and download links, notes) or `null`. |
 | `POST /api/v1/update/settings`               | Body `{"enabled": bool}`. Saves `updateCheck` in `config.json` and answers the update status. Needs the `X-OpenPSApp: 1` header. |
+| `GET /api/v1/diagnostics`                    | A report for bug and compatibility reports: app and firmware version, which playtime column the console has and how many games have playtime, earned trophies with no date, how many games were linked to their trophy list through each source and which games have none, whether the session log and trophy notifications exist, and `warnings`. Counts and title ids only: no names, account or console ids. |
 | `GET /`, `GET /:file`, `GET /assets/:file`   | The embedded UI, plus `licenses.txt`                                                                            |
 
 Only with `"debug": true` in `config.json`. These expose console files and ids to the network:

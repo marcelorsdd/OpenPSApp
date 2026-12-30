@@ -74,6 +74,12 @@ body:
     validations:
       required: true
   - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic report
+      description: Open `http://<console-ip>:7777/api/v1/diagnostics` from a phone or computer on the same network and paste the result. It has counts and title ids only, no names or account ids.
+      render: json
+  - type: textarea
     id: logs
     attributes:
       label: Log
