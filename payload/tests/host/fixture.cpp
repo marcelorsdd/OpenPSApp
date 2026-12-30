@@ -260,15 +260,15 @@ bool Build(const std::string &root, std::string *err) {
     std::string home = root + "/user/home/" + std::string(kUserHex) + "/trophy2/nobackup/data/";
     std::string conf = root + "/user/trophy2/nobackup/conf/";
     bool ok = WriteFile(root + "/user/appmeta/PPSA01234/icon0.png", Png("astro")) &&
-         WriteFile(root + "/user/appmeta/PPSA01234/pic0.png", Png("astro-hero")) &&
-         WriteFile(root + "/user/appmeta/external/CUSA00001/icon0.png", Png("old")) &&
-         WriteFile(conf + kSetId + "/TROPHY.UCP", ucp) && WriteFile(home + kSetId + "/TRPTITLE.DAT", dat) &&
-         WriteFile(conf + kCorruptSetId + "/TROPHY.UCP", ucp) &&
-         WriteFile(home + kCorruptSetId + "/TRPTITLE.DAT", corrupt) &&
-         WriteFile(root + "/mnt/ext0/user/app/PPSA01234/sce_sys/trophy2/npbind.dat", MakeNpbind(kSetId)) &&
-         WriteFile(root + "/user/app/PPSA05555/sce_sys/trophy2/npbind.dat", MakeNpbind(kCorruptSetId)) &&
-         WriteFile(root + "/system_data/priv/appmeta/PPSA06666/trophy2/npbind.dat", MakeNpbind(kSetId)) &&
-         WriteFile(root + "/system_data/priv/appmeta/CUSA06667/npbind.dat", MakeNpbind(kSetId));
+              WriteFile(root + "/user/appmeta/PPSA01234/pic0.png", Png("astro-hero")) &&
+              WriteFile(root + "/user/appmeta/external/CUSA00001/icon0.png", Png("old")) &&
+              WriteFile(conf + kSetId + "/TROPHY.UCP", ucp) && WriteFile(home + kSetId + "/TRPTITLE.DAT", dat) &&
+              WriteFile(conf + kCorruptSetId + "/TROPHY.UCP", ucp) &&
+              WriteFile(home + kCorruptSetId + "/TRPTITLE.DAT", corrupt) &&
+              WriteFile(root + "/mnt/ext0/user/app/PPSA01234/sce_sys/trophy2/npbind.dat", MakeNpbind(kSetId)) &&
+              WriteFile(root + "/user/app/PPSA05555/sce_sys/trophy2/npbind.dat", MakeNpbind(kCorruptSetId)) &&
+              WriteFile(root + "/system_data/priv/appmeta/PPSA06666/trophy2/npbind.dat", MakeNpbind(kSetId)) &&
+              WriteFile(root + "/system_data/priv/appmeta/CUSA06667/npbind.dat", MakeNpbind(kSetId));
     if (!ok) *err = "writing fixture files under " + root;
     return ok;
 }
