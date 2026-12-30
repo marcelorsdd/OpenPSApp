@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <cstdio>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -32,5 +33,14 @@ std::string AccountIdHex(const User &user);
 std::string DeviceIdHex();
 
 bool InstallPkg(const std::string &path, std::string *err);
+
+std::string FirmwareVersion();
+
+inline std::string FormatFirmwareVersion(uint32_t raw) {
+    if (raw == 0) return "";
+    char out[16];
+    std::snprintf(out, sizeof(out), "%x.%02x", raw >> 24, (raw >> 16) & 0xff);
+    return out;
+}
 
 }

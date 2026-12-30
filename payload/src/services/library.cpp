@@ -1,7 +1,10 @@
 #include "services/library.hpp"
 
 #include <algorithm>
+#include <cctype>
 #include <mutex>
+#include <set>
+#include <string_view>
 
 #include "formats/npbind.hpp"
 #include "services/console_layout.hpp"
@@ -13,6 +16,42 @@
 
 namespace openpsapp {
 namespace {
+std::string NormalizeTitle(std::string_view name) {
+    std::string out;
+    bool gap = false;
+    auto keep = [&](std::string_view piece) {
+        if (gap && !out.empty()) out += ' ';
+        gap = false;
+        out += piece;
+    };
+    for (size_t i = 0; i < name.size();) {
+        unsigned char c = static_cast<unsigned char>(name[i]);
+        if (c < 0x80) {
+            if (std::isalnum(c)) {
+                char lower = static_cast<char>(std::tolower(c));
+                keep(std::string_view(&lower, 1));
+            } else {
+                gap = true;
+            }
+            ++i;
+            continue;
+        }
+        size_t len = c >= 0xf0 ? 4 : c >= 0xe0 ? 3 : c >= 0xc0 ? 2 : 1;
+        for (size_t k = 1; k < len; ++k) {
+            if (i + k >= name.size() || (static_cast<unsigned char>(name[i + k]) & 0xc0) != 0x80) len = 1;
+        }
+        std::string_view piece = name.substr(i, len);
+        i += len;
+        bool mark = len == 1 || piece == "\u2122" || piece == "\u00ae" || piece == "\u00a9" || piece == "\u00a0";
+        if (mark || (piece.size() == 3 && piece[0] == '\xe2' && piece[1] == '\x80')) {
+            gap = true;
+            continue;
+        }
+        keep(piece);
+    }
+    return out;
+}
+
 void RegisterIcons(const Library &lib) {
     for (const GamePlaytime &g : lib.playtime.games) {
         icons::Register(g.icon);
@@ -30,13 +69,7 @@ std::shared_ptr<const Library> Build(const std::optional<platform::User> &user, 
     lib->user = user;
     lib->playtime = CollectPlaytime(lib->user);
     lib->trophies = CollectTrophies(lib->user, language);
-
-    for (const GamePlaytime &g : lib->playtime.games) {
-        std::string set = TrophySetForTitle(g.title_id, g.metadata_dir);
-        if (set.empty()) continue;
-        lib->set_for_title[g.title_id] = set;
-        lib->title_for_set.emplace(set, g.title_id);
-    }
+    LinkGamesToSets(*lib);
     RegisterIcons(*lib);
 
     for (const std::string &e : lib->trophies.errors) log::Error("trophies: %s", e.c_str());
@@ -73,20 +106,68 @@ std::vector<EarnedTrophy> Library::EarnedTrophies(size_t limit) const {
     return out;
 }
 
-std::string TrophySetForTitle(const std::string &title_id, const std::string &metadata_dir) {
-    std::vector<std::string> dirs;
+std::string TrophySetForTitle(const std::string &title_id, const std::string &metadata_dir, std::string *source) {
+    std::vector<std::pair<std::string, const char *>> files;
     if (!metadata_dir.empty() && metadata_dir[0] == '/' && metadata_dir.find("..") == std::string::npos) {
-        dirs.push_back(metadata_dir);
+        files.emplace_back(metadata_dir + "/trophy2/npbind.dat", "appDb");
     }
-    dirs.push_back(layout::InternalSceSys(title_id));
+    files.emplace_back(layout::InternalSceSys(title_id) + "/trophy2/npbind.dat", "app");
+    files.emplace_back(layout::SystemAppMetaDir(title_id) + "/trophy2/npbind.dat", "systemAppmeta");
+    files.emplace_back(layout::SystemAppMetaDir(title_id) + "/npbind.dat", "systemAppmeta");
 
-    for (const std::string &dir : dirs) {
+    if (source) source->clear();
+    for (const auto &[file, name] : files) {
         std::string data;
-        if (!fs::ReadFile(platform::ConsolePath(dir + "/trophy2/npbind.dat"), &data, 64 * 1024)) continue;
+        if (!fs::ReadFile(platform::ConsolePath(file), &data, 64 * 1024)) continue;
         std::string id = ParseNpCommId(data);
-        if (!id.empty()) return id;
+        if (id.empty()) continue;
+        if (source) *source = name;
+        return id;
     }
     return "";
+}
+
+std::map<std::string, std::string> MatchSetsByName(const std::vector<GamePlaytime> &games,
+                                                   const std::vector<TrophySet> &sets,
+                                                   const std::map<std::string, std::string> &linked) {
+    std::set<std::string> claimed;
+    for (const auto &[title_id, set_id] : linked) claimed.insert(set_id);
+
+    std::map<std::string, std::vector<std::string>> sets_by_name;
+    for (const TrophySet &set : sets) {
+        std::string key = NormalizeTitle(set.name);
+        if (!key.empty() && !claimed.count(set.id)) sets_by_name[key].push_back(set.id);
+    }
+    std::map<std::string, std::vector<std::string>> games_by_name;
+    for (const GamePlaytime &g : games) {
+        std::string key = NormalizeTitle(g.name);
+        if (!key.empty() && !linked.count(g.title_id)) games_by_name[key].push_back(g.title_id);
+    }
+
+    std::map<std::string, std::string> links;
+    for (const auto &[key, titles] : games_by_name) {
+        auto match = sets_by_name.find(key);
+        if (titles.size() == 1 && match != sets_by_name.end() && match->second.size() == 1) {
+            links[titles.front()] = match->second.front();
+        }
+    }
+    return links;
+}
+
+void LinkGamesToSets(Library &lib) {
+    auto link = [&lib](const std::string &title_id, const std::string &set_id, const std::string &source) {
+        lib.set_for_title[title_id] = set_id;
+        lib.title_for_set.emplace(set_id, title_id);
+        lib.link_source[title_id] = source;
+    };
+    for (const GamePlaytime &g : lib.playtime.games) {
+        std::string source;
+        std::string set = TrophySetForTitle(g.title_id, g.metadata_dir, &source);
+        if (!set.empty()) link(g.title_id, set, source);
+    }
+    for (const auto &[title_id, set_id] : MatchSetsByName(lib.playtime.games, lib.trophies.sets, lib.set_for_title)) {
+        link(title_id, set_id, "name");
+    }
 }
 
 std::shared_ptr<const Library> CurrentLibrary(const std::string &language) {

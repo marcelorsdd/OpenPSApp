@@ -6,6 +6,8 @@
 namespace openpsapp::platform {
 const char *Name() { return "host"; }
 
+std::string FirmwareVersion() { return ""; }
+
 bool Escalate(std::string *) { return true; }
 
 void SetProcessName(const char *) {}

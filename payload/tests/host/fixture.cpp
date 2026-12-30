@@ -28,6 +28,7 @@ INSERT INTO tbl_contentinfo VALUES
 INSERT INTO tbl_appbrowse VALUES ('PPSA05555', 'Browse Name');
 
 INSERT INTO tbl_iconinfo_0515316669 VALUES
+  ('NPXS40037', NULL, NULL, NULL),
   ('PPSA01234', 7200, '2026-11-07 22:00:00.500', '2026-11-07 20:15:00.123'),
   ('CUSA00001', 3600, '2026-10-01 10:00:00.123', '2026-10-01 10:00:00.200'),
   ('PPSA01650', 9000, '2026-11-08 08:00:00', '2026-11-08 08:00:00'),
@@ -43,6 +44,46 @@ INSERT INTO tbl_iconinfo_0000048059 VALUES
 INSERT INTO tbl_iconinfo_0000052428 VALUES ('PPSA04444', '2026-10-05 05:00:00');
 INSERT INTO tbl_iconinfo_0000056797 VALUES ('PPSA05555');
 )SQL";
+
+constexpr const char *kSessionLogSchema = R"SQL(
+PRAGMA journal_mode=WAL;
+CREATE TABLE tbl_log (event_id TEXT, log_header TEXT, log_data TEXT);
+INSERT INTO tbl_log VALUES
+  ('ApplicationSessionStart', '{}', '{}'),
+  ('ApplicationSessionEnd', '{}', '{}'),
+  ('ApplicationSessionEndBi', '{}', '{}'),
+  ('ApplicationSessionEnd', '{}', '{}');
+)SQL";
+
+constexpr const char *kNotificationSchema = R"SQL(
+PRAGMA journal_mode=WAL;
+CREATE TABLE notification (bundle_name TEXT, user_id INTEGER, created_date_time INTEGER, raw_data TEXT);
+INSERT INTO notification VALUES
+  ('local:Trophy', 1, 1766934000000, '{}'),
+  ('local:Friend', 1, 1766934000000, '{}'),
+  ('local:Trophy', 1, 1766935000000, '{}');
+)SQL";
+
+bool MakeDb(const std::string &path, const char *sql, std::string *err) {
+    size_t slash = path.rfind('/');
+    if (!openpsapp::fs::EnsureDir(path.substr(0, slash))) {
+        *err = "mkdir " + path.substr(0, slash);
+        return false;
+    }
+    std::remove(path.c_str());
+    sqlite3 *db = nullptr;
+    if (sqlite3_open(path.c_str(), &db) != SQLITE_OK) {
+        *err = "open " + path;
+        sqlite3_close(db);
+        return false;
+    }
+    char *msg = nullptr;
+    bool ok = sqlite3_exec(db, sql, nullptr, nullptr, &msg) == SQLITE_OK;
+    if (!ok) *err = msg ? msg : "sqlite exec failed";
+    sqlite3_free(msg);
+    sqlite3_close(db);
+    return ok;
+}
 
 bool WriteFile(const std::string &path, const std::string &data) {
     size_t slash = path.rfind('/');
@@ -190,25 +231,10 @@ std::string MakeNpbind(const std::string &np_comm_id) {
 
 bool Build(const std::string &root, std::string *err) {
     std::string mms = root + "/system_data/priv/mms";
-    if (!openpsapp::fs::EnsureDir(mms)) {
-        *err = "mkdir " + mms;
+    if (!MakeDb(mms + "/app.db", kSchema, err) || !MakeDb(mms + "/notification2.db", kNotificationSchema, err) ||
+        !MakeDb(root + "/system_data/priv/system_logger2/nobackup/database/sl2_log.db", kSessionLogSchema, err)) {
         return false;
     }
-    std::string db_path = mms + "/app.db";
-    std::remove(db_path.c_str());
-
-    sqlite3 *db = nullptr;
-    if (sqlite3_open(db_path.c_str(), &db) != SQLITE_OK) {
-        *err = "open " + db_path;
-        sqlite3_close(db);
-        return false;
-    }
-    char *msg = nullptr;
-    bool ok = sqlite3_exec(db, kSchema, nullptr, nullptr, &msg) == SQLITE_OK;
-    if (!ok) *err = msg ? msg : "sqlite exec failed";
-    sqlite3_free(msg);
-    sqlite3_close(db);
-    if (!ok) return false;
 
     static const char *const kEnNames[4] = {"Platinum Run", "Gold Rush", "Secret Silver", "First Steps"};
     static const char *const kPtNames[4] = {"Corrida Platina", "Corrida do Ouro", "Prata Secreta", "Primeiros Passos"};
@@ -233,14 +259,16 @@ bool Build(const std::string &root, std::string *err) {
 
     std::string home = root + "/user/home/" + std::string(kUserHex) + "/trophy2/nobackup/data/";
     std::string conf = root + "/user/trophy2/nobackup/conf/";
-    ok = WriteFile(root + "/user/appmeta/PPSA01234/icon0.png", Png("astro")) &&
+    bool ok = WriteFile(root + "/user/appmeta/PPSA01234/icon0.png", Png("astro")) &&
          WriteFile(root + "/user/appmeta/PPSA01234/pic0.png", Png("astro-hero")) &&
          WriteFile(root + "/user/appmeta/external/CUSA00001/icon0.png", Png("old")) &&
          WriteFile(conf + kSetId + "/TROPHY.UCP", ucp) && WriteFile(home + kSetId + "/TRPTITLE.DAT", dat) &&
          WriteFile(conf + kCorruptSetId + "/TROPHY.UCP", ucp) &&
          WriteFile(home + kCorruptSetId + "/TRPTITLE.DAT", corrupt) &&
          WriteFile(root + "/mnt/ext0/user/app/PPSA01234/sce_sys/trophy2/npbind.dat", MakeNpbind(kSetId)) &&
-         WriteFile(root + "/user/app/PPSA05555/sce_sys/trophy2/npbind.dat", MakeNpbind(kCorruptSetId));
+         WriteFile(root + "/user/app/PPSA05555/sce_sys/trophy2/npbind.dat", MakeNpbind(kCorruptSetId)) &&
+         WriteFile(root + "/system_data/priv/appmeta/PPSA06666/trophy2/npbind.dat", MakeNpbind(kSetId)) &&
+         WriteFile(root + "/system_data/priv/appmeta/CUSA06667/npbind.dat", MakeNpbind(kSetId));
     if (!ok) *err = "writing fixture files under " + root;
     return ok;
 }
