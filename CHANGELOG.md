@@ -6,10 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `/api/v1/diagnostics` describes how this console stores playtime and trophies, and warns about what OpenPSApp could not read: no playtime, earned trophies with no date, games with no trophy list. It is always on and has counts and title ids only. The bug and compatibility report forms ask for it.
+
 ### Changed
 
 - The website suggests updating a linked console until it reports a version, since a console that has not synced since v0.3.5 runs v0.3.4 or older.
 - The server counts how many update checks each version gets per day, and keeps nothing else from those requests. The privacy policy, README and SYNC.md say so.
+- The README's Tested firmware table shows each feature in its own column, and adds firmware 9.00 from a user's report ([#42](https://github.com/marcelorsdd/OpenPSApp/issues/42)).
+- `/api/v1/debug/sources` samples game rows before system apps, so a report shows how the console stores games.
+
+### Fixed
+
+- Games installed from an fpkg show their trophies. Those games have no `npbind.dat` on the console, so OpenPSApp now links a game to the trophy list with the same name, ignoring case, ™, ® and punctuation, when only one list matches ([#42](https://github.com/marcelorsdd/OpenPSApp/issues/42)).
+- The console app answers again after rest mode. It stopped accepting connections until it was restarted, and logged the same `accept` error ten times a second; now it logs the error once and opens its port again ([#42](https://github.com/marcelorsdd/OpenPSApp/issues/42)).
 
 ## [0.3.5] - 2026-11-30
 

@@ -94,16 +94,22 @@ OpenPSApp is homebrew for a jailbroken PS5. A jailbroken console has no PlayStat
 
 OpenPSApp has been tested **only** on the firmware versions in this table. Every other version is **untested**. It may still work, because OpenPSApp only reads the playtime and trophy files the console already keeps, but nobody has confirmed it.
 
-| Firmware | Result | How it was tested | OpenPSApp version | Date |
-| --- | --- | --- | --- | --- |
-| 13.60 | Works: playtime, trophies, Media-tab tile, website sync | The developer's own PS5 | v0.3.1 | 2026-11-16 |
-| 6.02 | Playtime fixed in v0.3.3; the reporter has not confirmed it yet | Report from a user in [#18](https://github.com/marcelorsdd/OpenPSApp/issues/18) | v0.3.3 | 2026-11-19 |
+| Firmware | Games list | Playtime | Trophies | Trophy dates | Game linked to its trophies | Media-tab tile | Website sync | Tested with |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
+| 13.60 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | v0.3.1, the developer's PS5, 2026-11-16 |
+| 9.00 | ✅ | ❌ | ✅ | ❌ | ⚠️ | – | – | v0.3.5, a user's report in [#42](https://github.com/marcelorsdd/OpenPSApp/issues/42), 2026-12-28 |
+| 6.02 | 🔧 | 🔧 | ✅ | – | – | – | – | v0.3.2, a user's report in [#18](https://github.com/marcelorsdd/OpenPSApp/issues/18), 2026-11-17 |
 
-"Works" means someone ran that OpenPSApp version on that firmware and checked each listed feature by hand.
+✅ works · ⚠️ partly works · ❌ does not work · 🔧 fixed in a later version, not confirmed yet · – not checked
+
+- **9.00:** playtime shows 0 because this firmware does not record the console's own playtime (see [Why does the playtime differ from my PSN profile?](#why-does-the-playtime-differ-from-my-psn-profile)). Earned trophies show no date. Games from dump folders are linked to their trophies; games installed from an fpkg are not.
+- **6.02:** on v0.3.2 the Profile, with the games list and playtime, failed with HTTP 500. v0.3.3 fixes it; the reporter has not confirmed it yet.
+
+A ✅ means someone ran that OpenPSApp version on that firmware and checked the feature by hand.
 
 The developer's PS5 is no longer jailbroken, so newer versions are not run on a console before release. They are checked with automated tests, with real files copied from that 13.60 console, and with reports from users.
 
-Running it on a firmware that is not in the table? Please send a [compatibility report](https://github.com/marcelorsdd/OpenPSApp/issues/new?template=compatibility_report.yml), whether it works or not. Each confirmed report adds a row.
+Running it on a firmware that is not in the table? Please send a [compatibility report](https://github.com/marcelorsdd/OpenPSApp/issues/new?template=compatibility_report.yml), whether it works or not, and paste what `http://<console-ip>:7777/api/v1/diagnostics` shows: it lists what OpenPSApp could and could not read on your console, with no names or account ids. Each confirmed report adds a row.
 
 ## Install
 
@@ -250,7 +256,7 @@ No. It reads files on the console. The only server it ever contacts is the one y
 
 OpenPSApp shows what this console recorded. Time played on another console is not included.
 
-Some firmware versions, such as 6.02, do not record the console's own playtime. On those, OpenPSApp shows the total that PSN keeps for the game, which includes other consoles. The console fills in that total only when it goes online, so a console that stays offline shows no playtime.
+Some firmware versions, such as 6.02 and 9.00, do not record the console's own playtime. On those, OpenPSApp shows the total that PSN keeps for the game, which includes other consoles. The console fills in that total only when it goes online, so a console that stays offline shows no playtime.
 
 ### Which profile does it show?
 
