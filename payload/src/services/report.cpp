@@ -45,10 +45,8 @@ std::vector<std::string> Warnings(const Report &r) {
     if (r.set_errors > 0) {
         out.push_back(Counted(r.set_errors, "trophy list could not be read", "trophy lists could not be read"));
     }
-    if (!r.unlinked.empty()) {
-        out.push_back(Counted(static_cast<int64_t>(r.unlinked.size()), "game has no trophy list",
-                              "games have no trophy list"));
-    }
+    int64_t unlinked = static_cast<int64_t>(r.unlinked.size());
+    if (unlinked > 0) out.push_back(Counted(unlinked, "game has no trophy list", "games have no trophy list"));
     return out;
 }
 }

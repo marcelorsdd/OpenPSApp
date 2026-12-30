@@ -64,10 +64,12 @@ TEST(name_match_leaves_ambiguous_and_empty_names_unlinked) {
 }
 
 TEST(name_match_treats_marks_as_spaces_and_survives_broken_utf8) {
-    CHECK_EQ(MatchSetsByName({Game("PPSA00004", "Spider-Man\u00ae2")}, {Set("NPWR00004_00", "Spider-Man 2")}, {}).size(),
-             size_t(1));
-    CHECK_EQ(MatchSetsByName({Game("PPSA00005", "Game \xe2" "ab")}, {Set("NPWR00005_00", "Game ab")}, {}).size(),
-             size_t(1));
+    std::vector<GamePlaytime> marked = {Game("PPSA00004", "Spider-Man\u00ae2")};
+    CHECK_EQ(MatchSetsByName(marked, {Set("NPWR00004_00", "Spider-Man 2")}, {}).size(), size_t(1));
+
+    std::string broken_name = std::string("Game ") + '\xe2' + "ab";
+    std::vector<GamePlaytime> broken = {Game("PPSA00005", broken_name.c_str())};
+    CHECK_EQ(MatchSetsByName(broken, {Set("NPWR00005_00", "Game ab")}, {}).size(), size_t(1));
 }
 
 TEST(library_links_games_by_npbind_first_then_by_name) {
